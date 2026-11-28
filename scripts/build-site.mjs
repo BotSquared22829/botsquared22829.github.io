@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const sitemapEntities = { amp: '&', apos: "'", gt: '>', lt: '<', quot: '"' };
 const htmlReferences = /(?<![\w:-])(src|href|poster|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
 const cssReferences = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)]*))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')/gi;
 
@@ -99,6 +100,14 @@ export async function buildSite(directory = root) {
         return attribute.replace(reference, `${pathname}?${query.toString().replaceAll('&', '&amp;')}${hash}`);
       });
       await writeFile(path.join(staging, file), versioned);
+    }
+    if (files.has('sitemap.xml')) {
+      const xml = await readFile(path.join(staging, 'sitemap.xml'), 'utf8');
+      // The plain-text sitemap uses the same page URLs as the XML sitemap.
+      const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), ([, location]) =>
+        location.trim().replace(/&(amp|apos|gt|lt|quot);/g, (_, entity) => sitemapEntities[entity])
+      );
+      if (urls.length) await writeFile(path.join(staging, 'sitemap.txt'), `${urls.join('\n')}\n`);
     }
     await writeFile(path.join(staging, '.nojekyll'), '');
     await rm(output, { recursive: true, force: true });

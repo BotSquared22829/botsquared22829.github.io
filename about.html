@@ -103,12 +103,31 @@
         </div>
       </div>
     </section>
-    <section class="about-sponsors sponsors wrap" aria-labelledby="sponsors-title">
+    <section id="sponsors" class="about-sponsors wrap" aria-labelledby="sponsors-title">
       <h2 id="sponsors-title">Our Sponsors</h2>
-      <div class="sponsor-logos">
-        <img src="assets/sponsor-polymaker.png" width="1024" height="290" alt="Polymaker" loading="lazy">
-        <img src="assets/sponsor-frctees.png" width="800" height="161" alt="FRC Tees" loading="lazy">
-        <span class="sponsor-name"><img src="assets/sponsor-knotbot.png" width="500" height="500" alt="" loading="lazy">KNOTbot</span>
+      <div class="sponsor-directory">
+        <div class="sponsor-folders" role="tablist" aria-label="Sponsor folders" aria-orientation="vertical" hidden>
+          <button type="button" role="tab" id="sponsor-folder-polymaker" aria-controls="sponsor-polymaker"><span class="sponsor-folder-icon" aria-hidden="true"></span>Polymaker</button>
+          <button type="button" role="tab" id="sponsor-folder-frctees" aria-controls="sponsor-frctees"><span class="sponsor-folder-icon" aria-hidden="true"></span>FRC Tees</button>
+          <button type="button" role="tab" id="sponsor-folder-knotbot" aria-controls="sponsor-knotbot"><span class="sponsor-folder-icon" aria-hidden="true"></span>KNOTbot</button>
+        </div>
+        <div class="sponsor-profiles">
+          <article id="sponsor-polymaker" class="sponsor-profile">
+            <h3 class="sponsor-wordmark"><img src="assets/sponsor-polymaker.png" width="1024" height="290" alt="Polymaker" loading="lazy"></h3>
+            <p>3D printing materials for prototyping and engineering.</p>
+            <a href="https://polymaker.com/">Visit Polymaker</a>
+          </article>
+          <article id="sponsor-frctees" class="sponsor-profile">
+            <h3 class="sponsor-wordmark sponsor-wordmark--frctees"><img src="assets/sponsor-frctees.png" width="800" height="161" alt="FRC Tees" loading="lazy"></h3>
+            <p>Custom apparel for robotics teams.</p>
+            <a href="https://stores.frctees.com/">Visit FRC Tees</a>
+          </article>
+          <article id="sponsor-knotbot" class="sponsor-profile">
+            <h3 class="sponsor-wordmark sponsor-wordmark--knotbot"><img src="assets/sponsor-knotbot.png" width="500" height="500" alt="" loading="lazy">KNOTbot</h3>
+            <p>Our sister FTC team at Killarney Secondary.</p>
+            <a href="https://22817-knotbot.github.io/">Visit KNOTbot</a>
+          </article>
+        </div>
       </div>
     </section>
   </main>

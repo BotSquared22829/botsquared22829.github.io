@@ -273,3 +273,44 @@ window.addEventListener('resize', layoutAwards, { passive: true });
 awardsMotion.addEventListener('change', layoutAwards);
 document.fonts.ready.then(layoutAwards);
 layoutAwards();
+
+const sponsorFolders = document.querySelector('.sponsor-folders');
+const sponsorTabs = [...sponsorFolders.querySelectorAll('[role="tab"]')];
+const sponsorProfiles = sponsorTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+function selectSponsorFolder(selectedTab) {
+  sponsorTabs.forEach((tab, index) => {
+    const selected = tab === selectedTab;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    sponsorProfiles[index].hidden = !selected;
+  });
+}
+
+sponsorProfiles.forEach((profile, index) => {
+  profile.setAttribute('role', 'tabpanel');
+  profile.setAttribute('aria-labelledby', sponsorTabs[index].id);
+  profile.tabIndex = 0;
+});
+const linkedSponsor = sponsorTabs.find(tab => `#${tab.getAttribute('aria-controls')}` === location.hash);
+selectSponsorFolder(linkedSponsor ?? sponsorTabs[0]);
+sponsorFolders.hidden = false;
+
+sponsorTabs.forEach(tab => tab.addEventListener('click', () => selectSponsorFolder(tab)));
+sponsorFolders.addEventListener('keydown', event => {
+  const index = sponsorTabs.indexOf(event.target);
+  if (index < 0) return;
+
+  let nextIndex;
+  switch (event.key) {
+    case 'ArrowDown': nextIndex = (index + 1) % sponsorTabs.length; break;
+    case 'ArrowUp': nextIndex = (index + sponsorTabs.length - 1) % sponsorTabs.length; break;
+    case 'Home': nextIndex = 0; break;
+    case 'End': nextIndex = sponsorTabs.length - 1; break;
+    default: return;
+  }
+
+  event.preventDefault();
+  selectSponsorFolder(sponsorTabs[nextIndex]);
+  sponsorTabs[nextIndex].focus();
+});

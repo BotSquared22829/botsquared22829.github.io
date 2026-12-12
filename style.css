@@ -65,7 +65,7 @@ h2 { font-size: clamp(44px, 5.3vw, 78px); font-weight: 650; letter-spacing: -.05
 .hero-motion .cutout-ready .hero-robot-cutout { display: block; }
 .hero-identity { display: none; }
 .hero-motion .hero-identity { display: flex; flex-direction: column; align-items: flex-start; position: absolute; top: 50%; left: 50%; width: calc(var(--scene-unit, 1px) * 1280); padding-left: calc(var(--scene-unit, 1px) * 16); z-index: 2; pointer-events: none; transform: translate(-50%, -50%); }
-.hero-team-name { font-size: calc(var(--scene-unit, 1px) * 156); font-weight: 680; letter-spacing: -.055em; line-height: 1.1; clip-path: inset(0 var(--name-mask, 100%) 0 0); opacity: var(--name-opacity, 0); transform: translateY(var(--name-rise, 0px)); }
+.hero-team-name { font-size: calc(var(--scene-unit, 1px) * 144); font-weight: 680; letter-spacing: -.055em; line-height: 1.1; clip-path: inset(0 var(--name-mask, 100%) 0 0); opacity: var(--name-opacity, 0); transform: translateY(var(--name-rise, 0px)); }
 .hero-identity-details { position: relative; margin-top: calc(var(--scene-unit, 1px) * 12); transform: translateY(var(--name-rise, 0px)); }
 .hero-team-number { display: block; color: var(--red); font-size: calc(var(--scene-unit, 1px) * 48); font-weight: 550; letter-spacing: .18em; line-height: 1; opacity: var(--number-opacity, 0); }
 .hero-learn-more { position: absolute; left: calc(100% + var(--scene-unit, 1px) * 24); top: 50%; display: inline-flex; align-items: center; gap: 10px; width: max-content; min-height: 44px; padding: 0 clamp(12px, calc(var(--scene-unit, 1px) * 20), 20px); border: 1px solid #ffffff38; border-radius: 30px; background: #141414; color: var(--ink); font-size: clamp(12px, calc(var(--scene-unit, 1px) * 15), 15px); font-weight: 550; opacity: var(--learn-more-opacity, 0); transform: translateY(calc(-50% + var(--learn-more-y, 20px))); visibility: hidden; pointer-events: auto; transition: background .25s, border-color .25s; }
@@ -905,6 +905,153 @@ html.decode-scroll-locked { overflow: hidden; overscroll-behavior: none; scroll-
 @media (prefers-reduced-motion: reduce) {
   .decode-performance .decode-chart-line, .decode-performance .decode-chart-area { transition: none !important; }
 }
+/* BioBuzz detail page: reuses the DeCode story, timeline, and results layouts with its own honey-and-honeycomb theme. */
+.biobuzz-content {
+  --honey: #ffb423; --honey-light: #ffd66b; --honey-deep: #ff8a1f;
+  --red: var(--honey);
+  --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --comb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34M28 0v34L0 50v34l28 16 28-16V50L28 34' fill='none' stroke='%23ffb423' stroke-opacity='.16'/%3E%3C/svg%3E");
+  display: block;
+}
+.biobuzz-content ::selection { background: var(--honey); color: #000; }
+.biobuzz-content .gradient-text, .biobuzz-buzz > span { color: var(--honey); background-image: linear-gradient(110deg, var(--honey-light) 5%, var(--honey) 50%, var(--honey-deep) 95%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.biobuzz-content .eyebrow { color: var(--honey); }
+
+/* Hero: honeycomb backdrop, buzzing title, bee flight path, and a render that dissolves into the page. */
+.biobuzz-hero { position: relative; isolation: isolate; }
+.biobuzz-comb { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 45% 35% at 50% 62%, #ffb42326, transparent 70%), var(--comb) center / 56px 100px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 38%, #000 25%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 38%, #000 25%, transparent 80%); pointer-events: none; }
+.biobuzz-title-wrap { position: relative; display: inline-block; }
+.biobuzz-title { position: relative; z-index: 1; }
+.biobuzz-buzz { display: inline-block; }
+.biobuzz-buzz > span { display: inline-block; animation: biobuzz-buzz .5s ease-in-out calc(.35s + var(--i) * .07s) 2; }
+.biobuzz-title:hover .biobuzz-buzz > span { animation: biobuzz-buzz .4s ease-in-out calc(var(--i) * .05s) 2; }
+@keyframes biobuzz-buzz { 0%, 100% { transform: none; } 20% { transform: translate(1px, -2px) rotate(-3deg); } 40% { transform: translate(-1px, 1px) rotate(2deg); } 60% { transform: translate(1px, -1px) rotate(-2deg); } 80% { transform: translate(-1px, 0) rotate(1deg); } }
+.biobuzz-flight { position: absolute; top: -32%; left: -10%; width: 120%; height: 164%; overflow: visible; pointer-events: none; }
+.biobuzz-flight--back { z-index: 0; }
+.biobuzz-flight--front { z-index: 2; }
+.biobuzz-trail { fill: none; stroke: var(--honey); stroke-opacity: .5; stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.biobuzz-content .decode-subtitle { color: var(--honey-light); }
+.biobuzz-hero-render { display: block; width: min(100%, 960px); height: auto; margin: clamp(24px, 4vw, 48px) auto 0; -webkit-mask-image: radial-gradient(closest-side, #000 72%, #000f 78%, #0009 86%, #0002 95%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, #000f 78%, #0009 86%, #0002 95%, transparent 100%); }
+.biobuzz-content .decode-scroll-arrow { background: linear-gradient(var(--honey), transparent); }
+
+/* Hexagon section dividers. */
+.biobuzz-content .decode-story, .biobuzz-content .decode-performance, .biobuzz-timeline-scene { position: relative; }
+/* The timeline's scroll scene carries its divider so it stays put while the stage is pinned. */
+.biobuzz-timeline-scene { border-top: 1px solid var(--line); }
+.biobuzz-timeline-scene > .decode-story { border-top: 0; }
+.biobuzz-content .biobuzz-timeline-scene > .decode-story::before { content: none; }
+.biobuzz-content .decode-story::before, .biobuzz-content .decode-performance::before, .biobuzz-timeline-scene::before { content: "";position: absolute; top: -7px; left: 50%; width: 12px; height: 14px; translate: -50% 0; background: var(--honey); clip-path: var(--hex); box-shadow: 0 0 12px var(--honey); }
+
+/* Mechanism cells. */
+.biobuzz-mechanisms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); max-width: 1060px; margin: 56px auto 0; }
+.biobuzz-mechanism .decode-event-media { margin-bottom: 20px; background: var(--comb) center / 28px 50px, #0e0c08; border-color: #ffb42324; transition: border-color .3s ease, transform .3s var(--ease); }
+.biobuzz-mechanism:hover .decode-event-media { border-color: #ffb42370; transform: translateY(-4px); }
+.biobuzz-cell { position: absolute; top: 14px; left: 14px; display: grid; place-items: center; width: 40px; height: 46px; background: var(--honey); clip-path: var(--hex); color: #1a1100; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.biobuzz-mechanism h3 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 550; line-height: 1.15; letter-spacing: -.035em; }
+.decode-story .biobuzz-mechanism p { max-width: none; margin: 12px 0 0; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.5; }
+
+/* Timeline with hexagon markers. */
+.biobuzz-content .decode-timeline-layout { align-items: start; }
+.biobuzz-content .decode-timeline { position: sticky; top: calc(var(--header) + 48px); }
+.biobuzz-content .decode-timeline-marker { border-radius: 0; background: transparent; }
+.biobuzz-content .decode-marker-track { fill: var(--paper); }
+.biobuzz-content .decode-event-media:not(.biobuzz-mechanism *) { border-color: #ffb42324; background: radial-gradient(ellipse at 50% 120%, #ffb42314, transparent 60%), #0e0c08; }
+
+/* Pinned timeline (biobuzz.js): the stage sticks below the header while scrolling
+   advances the line and markers and swaps event panels in place. */
+.has-biobuzz-timeline .biobuzz-timeline { position: sticky; top: var(--header); height: calc(100svh - var(--header)); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(20px, 4svh, 48px); }
+.has-biobuzz-timeline .decode-timeline-layout { align-items: center; }
+.has-biobuzz-timeline .decode-timeline { position: relative; top: auto; }
+.has-biobuzz-timeline .decode-timeline::after { transition: transform .12s linear; }
+.has-biobuzz-timeline .decode-marker-progress { opacity: 0; stroke-dashoffset: 32; transition: opacity .2s ease, stroke-dashoffset .2s linear; }
+.has-biobuzz-timeline .is-reached .decode-marker-progress { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .35s linear; }
+.has-biobuzz-timeline .is-reached .decode-marker-track { fill: var(--honey); }
+.has-biobuzz-timeline .decode-timeline-item h3 { transition: color .3s ease; }
+.has-biobuzz-timeline .decode-event-panels { display: grid; }
+.has-biobuzz-timeline .decode-event-panel { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .3s ease, transform .45s var(--ease), visibility 0s .45s; }
+.has-biobuzz-timeline .decode-event-panel.is-current { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .1s, transform .6s var(--ease) .1s, visibility 0s; }
+.has-biobuzz-timeline .decode-event-panels .decode-event-media { height: clamp(140px, 34svh, 380px); aspect-ratio: auto; }
+.has-biobuzz-timeline .decode-event-media img { object-position: center 25%; }
+
+/* Results in honey. */
+.biobuzz-content .decode-season-stats dd { color: var(--honey-light); }
+.biobuzz-content .decode-result { border-color: #ffb42330; background: radial-gradient(ellipse at 90% 0%, #ffb42314, transparent 55%), #0c0b09; }
+.biobuzz-content .decode-result-honor { color: var(--honey-light); }
+.biobuzz-content .decode-match { border-radius: 0; clip-path: var(--hex); width: 30px; height: 34px; }
+.biobuzz-content .decode-match--w { background: var(--honey); color: #1a1100; font-weight: 700; }
+.biobuzz-content .decode-match--l { background: #2a2a2e; }
+
+@media (max-width: 760px) {
+  .biobuzz-mechanisms { grid-template-columns: 1fr; margin-top: 40px; }
+  .biobuzz-flight { top: -60%; height: 220%; }
+}
+/* BioBuzz intro (biobuzz.html's head script adds .biobuzz-intro-on). Times are from page load:
+   the hive settles by .4s and shakes until 1.2s, the wordmark bursts out of the entrance at 1.2s
+   while bees spill out and buzzes at 2.1s, then from 3.1s to 3.7s the backdrop fades while the
+   wordmark glides onto the page title (biobuzz.js sets --to-*; without it, it fades out). */
+.biobuzz-intro { display: none; --honey: #ffb423; --honey-light: #ffd66b; --honey-deep: #ff8a1f; }
+.biobuzz-intro-on .biobuzz-intro {
+  --hive: min(44vw, 34vh, 280px); --drop: min(16vh, 140px);
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  animation: biobuzz-intro-out .6s 3.1s forwards;
+}
+.biobuzz-intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 55% 45% at 50% 55%, #3a260666, transparent 70%), #000; animation: biobuzz-intro-fade .6s ease 3.1s forwards; }
+.biobuzz-intro-skip .biobuzz-intro { animation: biobuzz-intro-skip .35s ease forwards; }
+.biobuzz-intro > * { grid-area: 1 / 1; }
+.biobuzz-intro-hive { width: var(--hive); height: auto; overflow: visible; translate: 0 calc(var(--drop) - var(--hive) * .36); transform-origin: 50% 90%; filter: drop-shadow(0 18px 40px #ffb42333); animation: biobuzz-hive 2.1s both; }
+.biobuzz-intro-door { animation: biobuzz-door 1.3s ease-in both; }
+.biobuzz-intro-mark { color: var(--ink); font-size: clamp(72px, 19vw, 200px); font-weight: 650; line-height: 1.04; letter-spacing: -.055em; white-space: nowrap; filter: drop-shadow(0 0 32px #ffb42366); animation: biobuzz-mark-in 1s cubic-bezier(.2, .8, .3, 1) 1.2s both, biobuzz-mark-out .6s cubic-bezier(.65, 0, .35, 1) 3.1s forwards; }
+.biobuzz-intro-on .biobuzz-intro .biobuzz-buzz > span { animation: biobuzz-buzz .45s ease-in-out calc(2.1s + var(--i) * .07s) 2; }
+.biobuzz-intro-bee { width: clamp(30px, 3.4vw, 44px); height: auto; overflow: visible; translate: 0 var(--drop); opacity: 0; animation: biobuzz-swarm 1.6s cubic-bezier(.35, .55, .45, 1) var(--d) both; }
+@keyframes biobuzz-intro-out { to { visibility: hidden; } }
+@keyframes biobuzz-intro-fade { to { opacity: 0; } }
+@keyframes biobuzz-intro-skip { to { opacity: 0; visibility: hidden; } }
+@keyframes biobuzz-hive {
+  0% { opacity: 0; transform: translateY(28px) scale(.9); }
+  18% { opacity: 1; transform: none; }
+  26% { transform: rotate(-1.5deg); }
+  31% { transform: rotate(1.5deg); }
+  36% { transform: rotate(-2.5deg); }
+  41% { transform: rotate(2.5deg); }
+  46% { transform: rotate(-3deg) scale(1.02, .98); }
+  51% { transform: rotate(3deg) scale(1.03, .97); }
+  57% { transform: scale(1.06, .93); }
+  62% { transform: scale(.95, 1.06); }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(32vh) scale(.82); }
+}
+@keyframes biobuzz-door { 0% { opacity: 0; } 45% { opacity: .55; } 60% { opacity: .35; } 100% { opacity: 1; } }
+@keyframes biobuzz-mark-in {
+  0% { opacity: 0; transform: translateY(var(--drop)) scale(.02) rotate(-8deg); }
+  10% { opacity: 1; }
+  60% { transform: translateY(-2%) scale(1.05) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes biobuzz-mark-out { to { opacity: var(--to-o, 0); transform: translate(var(--to-x, 0px), var(--to-y, 0px)) scale(var(--to-s, 1.12)); filter: drop-shadow(0 0 32px #ffb42300); } }
+@keyframes biobuzz-swarm {
+  0% { opacity: 0; transform: rotate(var(--r)) scaleX(var(--f)) scale(.2); }
+  12% { opacity: 1; }
+  45% { transform: translate(var(--mx), var(--my)) rotate(var(--r)) scaleX(var(--f)); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scaleX(var(--f)) scale(1.2); }
+}
+/* The page title appears as the wordmark lands on it, and the rest of the hero rises in;
+   skipping brings them all in at once. */
+.biobuzz-intro-on .biobuzz-hero .biobuzz-title-wrap { animation: biobuzz-title-show 0s 3.7s both; }
+.biobuzz-intro-on .biobuzz-hero .decode-subtitle, .biobuzz-intro-on .biobuzz-hero-render { animation: biobuzz-hero-in 1s var(--ease) 3.3s both; }
+.biobuzz-intro-on .biobuzz-title .biobuzz-buzz > span { animation-delay: calc(3.8s + var(--i) * .07s); }
+.biobuzz-intro-skip .biobuzz-hero .biobuzz-title-wrap, .biobuzz-intro-skip .biobuzz-hero .decode-subtitle, .biobuzz-intro-skip .biobuzz-hero-render { animation: biobuzz-hero-in-skip .8s var(--ease) both; }
+@keyframes biobuzz-title-show { from { opacity: 0; } }
+@keyframes biobuzz-hero-in { from { opacity: 0; transform: translateY(28px) scale(.97); } }
+@keyframes biobuzz-hero-in-skip { from { opacity: 0; transform: translateY(28px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .biobuzz-buzz > span, .biobuzz-title:hover .biobuzz-buzz > span { animation: none; }
+  .biobuzz-bee-flying { display: none; }
+  .biobuzz-intro { display: none !important; }
+  .biobuzz-mechanism .decode-event-media { transition: none; }
+  .biobuzz-mechanism:hover .decode-event-media { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .biobuzz-bee-resting { display: none; } }
 .robots-content { display: grid; align-content: center; gap: clamp(24px, 3vw, 40px); padding-block: clamp(24px, 4vw, 56px); }
 .robots-title { font-size: clamp(36px, 5vw, 64px); letter-spacing: -.045em; }
 .robot-card { position: relative; isolation: isolate; width: 100%; margin-inline: auto; border: 1px solid #fff; border-radius: 32px; background: radial-gradient(ellipse at 75% 15%, #343436 0%, #242426 45%, #18181a 100%); box-shadow: 0 0 5px #ffffffb3, 0 0 18px #ffffff73, 0 0 42px #ffffff40, 0 0 80px #ffffff24, 0 32px 80px #0006; overflow: hidden; }
@@ -912,6 +1059,8 @@ html.decode-scroll-locked { overflow: hidden; overscroll-behavior: none; scroll-
 .robot-card-caption { position: absolute; inset: 0 0 0 60%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px, 4vw, 60px) clamp(24px, 3vw, 44px); }
 .robot-card-caption h2 { width: 100%; font-weight: 550; }
 .robot-coming-soon, .robot-coming-soon:hover { position: absolute; right: 32px; bottom: 28px; min-width: 164px; min-height: 52px; margin: 0; border: 1px solid #ffffff38; background: #141414; color: var(--ink); cursor: default; transform: none; box-shadow: none; opacity: 1; }
+.robot-card--biobuzz a.robot-coming-soon { cursor: pointer; transition: background .25s, border-color .25s; }
+.robot-card--biobuzz a.robot-coming-soon:hover, .robot-card--biobuzz a.robot-coming-soon:focus-visible { border-color: #ffffffa6; background: #262628; transform: none; box-shadow: none; }
 .robot-card-label { display: block; margin-bottom: 32px; }
 .robot-card-label img { width: 176px; height: auto; }
 .robot-card-name { display: block; color: #f5f5f7; font-size: clamp(48px, 5.5vw, 76px); line-height: 1.06; letter-spacing: -.055em; }

@@ -14,8 +14,13 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 BASE = Path(__file__).resolve().parents[2]
-SOURCE = BASE / 'output/robot-scene/master-assembly-2026-colors/robot-motion-2026.blend'
-OUT = BASE / 'output/robot-scene/about-story/field-v3'
+DECEMBER = '--december' in sys.argv
+if DECEMBER:
+    SOURCE = BASE / 'output/robot-scene/dec12/BioBuzz - Home.blend'
+    OUT = SOURCE.parent / 'about'
+else:
+    SOURCE = BASE / 'output/robot-scene/master-assembly-2026-colors/robot-motion-2026.blend'
+    OUT = BASE / 'output/robot-scene/about-story/field-v3'
 OUT.mkdir(parents=True, exist_ok=True)
 WIDTH, HEIGHT, FPS, BUILD_END, LAST = 960, 600, 24, 72, 120
 
@@ -123,7 +128,20 @@ def still(scene, name):
         raise RuntimeError(f'Render cancelled: {name}')
 
 
-def prepare():
+def december_branches(master):
+    # The new CAD groups the intake ramp and both sides together. Let the
+    # two uprights travel with their respective plates, leaving the ramp fixed.
+    intake = next(obj for obj in master.children if obj.name.startswith('flowerintakeassembly <'))
+    uprights = [obj for obj in intake.children if obj.name.startswith('occurrence of Part 1')]
+    assert len(uprights) == 2
+    for index, branch in enumerate(uprights):
+        name = 'Flowertake Plate' + ('.001' if index else '')
+        branch.name = 'occurrence of ' + name
+        branch.children[0].name = name
+    return [*master.children, *uprights]
+
+
+def prepare(previews=True):
     bpy.ops.wm.open_mainfile(filepath=str(SOURCE))
     scene = bpy.context.scene
     scene.frame_set(144)
@@ -144,7 +162,12 @@ def prepare():
     master = bpy.data.objects['Master Assembly']
     # Reparent complete CAD branches, not meshes selected by their height.
     # Bearings, rollers, belts, motors and fasteners travel with their assembly.
-    branches = list(master.children) + [obj for obj in old_root.children if obj != master]
+    branches = december_branches(master) if DECEMBER else list(master.children)
+    branches.extend(obj for obj in old_root.children if obj != master)
+    launcher_prefix = 'undershooter <' if DECEMBER else 'turret assem <'
+    assert sum(obj.name.startswith(launcher_prefix) for obj in branches) == 1
+    loose_parts = set() if DECEMBER else LAUNCHER_PARTS
+    holders = {'Part 1.008', 'Part 1.038'} if DECEMBER else {'Part 1.016', 'Part 1.057'}
     branch_x = {}
     for branch in branches:
         parts = [obj for obj in [branch, *branch.children_recursive] if obj.type in {'MESH', 'FONT'}]
@@ -175,9 +198,9 @@ def prepare():
             start, end = 5, 20
         elif name == 'turret plate':
             key, offset, start, end = 'Turret deck', Vector((0, 0, .07)), 22, 33
-        elif name.startswith('turret assem <') or name in LAUNCHER_PARTS:
+        elif name.startswith(launcher_prefix) or name in loose_parts:
             key, offset, start, end = 'Complete launcher', Vector((0, 0, .16)), 35, 53
-        elif (name in OUTER_PLATES | SIDE_HARDWARE | {'Part 1.016', 'Part 1.057'}
+        elif (name in OUTER_PLATES | SIDE_HARDWARE | holders
               or 'License Plate <' in name
               or name.startswith(('Control Hub (REV)', 'Expansion Hub (REV)'))
               or (name.startswith('2802 Series') and abs(branch_x[obj]) > .15)):
@@ -244,7 +267,7 @@ def prepare():
     scene.render.use_file_extension = True
     scene.render.use_sequencer = False
     scene.frame_start, scene.frame_end = 1, LAST
-    scene.eevee.taa_render_samples = 24
+    scene.eevee.taa_render_samples = 16 if DECEMBER else 24
     scene['About CAD source'] = str(SOURCE)
     scene['About animation'] = '1–72: outer side plates held clear, wheels seat, deck and launcher seat, outer side assemblies close, settled hold. 73–120: competition turn and full-scale BIOBUZZ field reveal.'
     scene.frame_set(BUILD_END)
@@ -274,7 +297,10 @@ def prepare():
         'framing': framing,
     }, indent=2))
     scene.frame_set(BUILD_END)
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT / 'about-robot.blend'))
+    scene.render.filepath = str(OUT / 'frames' / 'robot_')
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT / 'about-robot.blend'), compress=DECEMBER)
+    if not previews:
+        return
     report('Rendering color previews', meshes=len(meshes), groups=len(groups))
     for frame, name in [(1, 'build-start.png'), (12, 'wheels-inserting.png'), (20, 'wheels-seated.png'),
                         (33, 'deck-seated.png'), (53, 'launcher-seated.png'), (60, 'plates-closing.png'),
@@ -380,7 +406,8 @@ def render():
     from faststart_mp4 import faststart
     faststart(OUT / 'about-robot.mp4')
     for source, target in [('about-robot.mp4', 'about-robot.mp4'), ('sketch.png', 'about-robot-sketch.png'),
-                           ('frames/robot_0001.png', 'about-robot-build-start.png'), ('compete.png', 'about-robot-poster.png')]:
+                           ('frames/robot_0001.png', 'about-robot-build-start.png'),
+                           (f'frames/robot_{LAST:04d}.png', 'about-robot-poster.png')]:
         shutil.copyfile(OUT / source, BASE / 'assets' / target)
     report('Complete', frames=LAST, fps=FPS, duration=LAST/FPS, source=str(SOURCE))
 

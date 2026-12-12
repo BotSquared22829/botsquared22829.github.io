@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <!-- Template: remove noindex and add this page to sitemap.xml once the copy is final. -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="BotSquared's BioBuzz robot. FTC Team 22829 at Killarney Secondary.">
+  <title>BioBuzz — BotSquared</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Play the hive intro on the first visit in a tab session and on every reload. Set before
+    // the first paint so the page never flashes; the intro is pure CSS, so it still ends if
+    // biobuzz.js fails to load.
+    try {
+      const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && (reload || !sessionStorage.getItem('biobuzz-intro'))) {
+        document.documentElement.classList.add('biobuzz-intro-on');
+        sessionStorage.setItem('biobuzz-intro', '1');
+      }
+    } catch {}
+  </script>
+</head>
+<body class="robots-page">
+  <!-- Intro: a skep hive shakes, then the BioBuzz wordmark bursts out of its entrance with a
+       swarm of bees, buzzes, and glides onto the page title as the overlay fades. Decorative
+       only (the real title is the h1 below); any input skips it. -->
+  <div class="biobuzz-intro" aria-hidden="true">
+    <svg class="biobuzz-intro-hive" viewBox="0 0 200 200" focusable="false">
+      <defs>
+        <linearGradient id="biobuzz-hive-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd66b"/>
+          <stop offset=".55" stop-color="#ffb423"/>
+          <stop offset="1" stop-color="#e0790f"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#biobuzz-hive-fill)" stroke="#1a1100" stroke-width="3.5">
+        <circle cx="100" cy="35" r="6"/>
+        <rect x="78" y="38" width="44" height="24" rx="12"/>
+        <rect x="64" y="58" width="72" height="26" rx="13"/>
+        <rect x="52" y="80" width="96" height="28" rx="14"/>
+        <rect x="42" y="104" width="116" height="30" rx="15"/>
+        <rect x="36" y="130" width="128" height="30" rx="15"/>
+        <rect x="40" y="156" width="120" height="27" rx="13.5"/>
+      </g>
+      <path d="M85 183v-12a15 15 0 0 1 30 0v12z" fill="#1a1100"/>
+      <path class="biobuzz-intro-door" d="M90 183v-11a10 10 0 0 1 20 0v11z" fill="#ffd66b"/>
+      <rect x="22" y="181" width="156" height="9" rx="4.5" fill="#6b4310" stroke="#1a1100" stroke-width="3.5"/>
+    </svg>
+    <div class="biobuzz-intro-mark"><span>Bio<span class="biobuzz-buzz"><span style="--i: 0">B</span><span style="--i: 1">u</span><span style="--i: 2">z</span><span style="--i: 3">z</span></span></span></div>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: -57vmax; --y: -23vmax; --mx: -17vmax; --my: -16vmax; --r: 22deg; --f: -1; --d: 1.18s"><use href="#biobuzz-bee"/></svg>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: -36vmax; --y: -46vmax; --mx: -20vmax; --my: -11vmax; --r: 52deg; --f: -1; --d: 1.3s"><use href="#biobuzz-bee"/></svg>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: -12vmax; --y: -55vmax; --mx: 5vmax; --my: -21vmax; --r: 78deg; --f: -1; --d: 1.22s"><use href="#biobuzz-bee"/></svg>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: 14vmax; --y: -55vmax; --mx: -4vmax; --my: -22vmax; --r: -76deg; --f: 1; --d: 1.36s"><use href="#biobuzz-bee"/></svg>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: 39vmax; --y: -47vmax; --mx: 21vmax; --my: -11vmax; --r: -50deg; --f: 1; --d: 1.26s"><use href="#biobuzz-bee"/></svg>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: 57vmax; --y: -23vmax; --mx: 17vmax; --my: -16vmax; --r: -22deg; --f: 1; --d: 1.42s"><use href="#biobuzz-bee"/></svg>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: -33vmax; --y: -28vmax; --mx: -17vmax; --my: -3vmax; --r: 40deg; --f: -1; --d: 1.5s"><use href="#biobuzz-bee"/></svg>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: 34vmax; --y: -29vmax; --mx: 18vmax; --my: -3vmax; --r: -40deg; --f: 1; --d: 1.56s"><use href="#biobuzz-bee"/></svg>
+    <svg class="biobuzz-intro-bee" viewBox="-15 -15 30 30" style="--x: -1vmax; --y: -37vmax; --mx: -9vmax; --my: -13vmax; --r: 88deg; --f: -1; --d: 1.62s"><use href="#biobuzz-bee"/></svg>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="BotSquared home"><img src="assets/botsquared-logo-96.webp" width="36" height="36" alt=""><span>BotSquared<span class="brand-number">22829</span></span></a>
+      <nav class="simple-navigation" aria-label="Main navigation"><a href="about.html">About</a><a href="team.html">Team</a><a href="robots.html" aria-current="location">Robots</a><a href="outreach.html">Outreach</a></nav>
+    </div>
+  </header>
+  <main id="main" class="biobuzz-content wrap" aria-label="BioBuzz robot" tabindex="-1">
+
+    <!-- Hero -->
+    <div class="decode-hero biobuzz-hero">
+      <div class="biobuzz-comb" aria-hidden="true"></div>
+      <div class="decode-intro">
+        <div class="biobuzz-title-wrap">
+          <h1 class="decode-title biobuzz-title" aria-label="BioBuzz"><span aria-hidden="true">Bio<span class="biobuzz-buzz"><span style="--i: 0">B</span><span style="--i: 1">u</span><span style="--i: 2">z</span><span style="--i: 3">z</span></span></span></h1>
+          <!-- The bee flies a figure-eight through the title. The dotted path sits entirely behind
+               the letters. The bee is behind them on one strand (lower-left arc, crossing,
+               upper-right arc) and in front on the other (lower-right arc, crossing, upper-left
+               arc), switching only at the loop's far left and right ends, outside the word. The bee
+               animates in this SVG's timeline; the front SVG reuses its front-layer bee, so both
+               stay in sync. -->
+          <svg class="biobuzz-flight biobuzz-flight--back" viewBox="0 0 600 226" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="biobuzz-bee">
+                <ellipse cx="-2" cy="-7" rx="5" ry="7" fill="#fff" fill-opacity=".55" transform="rotate(-20 -2 -7)"/>
+                <ellipse cx="3" cy="-7" rx="4" ry="6" fill="#fff" fill-opacity=".4" transform="rotate(15 3 -7)"/>
+                <ellipse cx="0" cy="0" rx="9" ry="6" fill="#ffb423"/>
+                <path d="M-4-5.5v11M1-6v12" stroke="#1a1100" stroke-width="2.2"/>
+                <circle cx="9" cy="-.5" r="3.6" fill="#1a1100"/>
+                <path d="M-9 0h-3" stroke="#1a1100" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <!-- The full loop starts at the crossing; its four arcs are equal in length, so the
+                   bee reaches the right end at 25% of the loop and the left end at 75%. -->
+              <path id="biobuzz-flight-path" d="M300 113C360 20 580 20 580 113C580 206 360 206 300 113C240 20 20 20 20 113C20 206 240 206 300 113Z"/>
+              <use id="biobuzz-bee-flight" href="#biobuzz-bee"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#biobuzz-flight-path"/></animateMotion></use>
+              <g id="biobuzz-flight-front-bee">
+                <g class="biobuzz-bee-flying" visibility="hidden">
+                  <animate attributeName="visibility" values="hidden;visible;hidden" keyTimes="0;.25;.75" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+                  <use href="#biobuzz-bee-flight"/>
+                </g>
+              </g>
+            </defs>
+            <path class="biobuzz-trail" d="M300 113C360 20 580 20 580 113C580 206 360 206 300 113C240 20 20 20 20 113C20 206 240 206 300 113Z"/>
+            <g class="biobuzz-bee-flying">
+              <animate attributeName="visibility" values="visible;hidden;visible" keyTimes="0;.25;.75" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+              <use href="#biobuzz-bee-flight"/>
+            </g>
+          </svg>
+          <svg class="biobuzz-flight biobuzz-flight--front" viewBox="0 0 600 226" aria-hidden="true" focusable="false">
+            <use href="#biobuzz-flight-front-bee"/>
+            <use class="biobuzz-bee-resting" href="#biobuzz-bee" transform="translate(462.5 182.75) scale(-1 1)"/>
+          </svg>
+        </div>
+        <p class="decode-subtitle">FTC 2026</p>
+        <img class="biobuzz-hero-render" src="assets/biobuzz-angle-1200.webp" srcset="assets/biobuzz-angle-720.webp 720w, assets/biobuzz-angle-1200.webp 1200w, assets/biobuzz-angle-2400.webp 2400w" sizes="(max-width: 760px) 88vw, min(72vw, 960px)" width="2400" height="1600" alt="BioBuzz seen from the front and side, showing its light red turret, silver frame and red 22829 number plate." fetchpriority="high">
+      </div>
+      <a class="decode-scroll-indicator" href="#biobuzz-story" aria-label="Scroll to the BioBuzz story"><span class="decode-scroll-arrow" aria-hidden="true"></span><span>SCROLL</span></a>
+    </div>
+
+    <section id="biobuzz-story" class="decode-story" aria-labelledby="biobuzz-story-title" tabindex="-1">
+      <h2 id="biobuzz-story-title">Our second <span class="gradient-text">FTC season.</span></h2>
+      <p>BioBuzz is our robot for the 2026–27 BIOBUZZ season.</p>
+    </section>
+
+    <!-- Design -->
+    <section id="biobuzz-design" class="decode-story" aria-labelledby="biobuzz-design-title">
+      <h2 id="biobuzz-design-title">Inside <span class="gradient-text">BioBuzz.</span></h2>
+      <p>The front intake feeds game pieces up through the center of the frame to the turret.</p>
+      <div class="biobuzz-mechanisms">
+        <article class="biobuzz-mechanism" aria-labelledby="biobuzz-intake-title">
+          <figure class="decode-event-media"><img src="assets/biobuzz-intake.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Pale silicone rollers on red hubs across the front of the intake."><span class="biobuzz-cell" aria-hidden="true">01</span></figure>
+          <h3 id="biobuzz-intake-title">Intake</h3>
+          <p>Angled silicone rollers guide game pieces toward the center of the intake.</p>
+        </article>
+        <article class="biobuzz-mechanism" aria-labelledby="biobuzz-launcher-title">
+          <figure class="decode-event-media"><img src="assets/biobuzz-turret.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Light red turret plates surrounding the drive belt and wheel."><span class="biobuzz-cell" aria-hidden="true">02</span></figure>
+          <h3 id="biobuzz-launcher-title">Turret &amp; launcher</h3>
+          <p>The turret can aim the launcher without turning the whole robot.</p>
+        </article>
+        <article class="biobuzz-mechanism" aria-labelledby="biobuzz-drive-title">
+          <figure class="decode-event-media"><img src="assets/biobuzz-drivetrain.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Rear view of the silver lattice frame and the red BotSquared badge."><span class="biobuzz-cell" aria-hidden="true">03</span></figure>
+          <h3 id="biobuzz-drive-title">Frame &amp; drivetrain</h3>
+          <p>Triangular cutouts in the aluminum side and rear plates keep the frame light.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Results from FIRST, as of December 6, 2026: https://ftc-events.firstinspires.org/2026/team/22829
+         TODO: add a result card and update the season totals after each event. -->
+    <section id="biobuzz-performance" class="decode-performance" aria-labelledby="biobuzz-performance-title">
+      <div class="decode-performance-heading">
+        <p class="eyebrow">BIOBUZZ · 2026–27 RESULTS</p>
+        <h2 id="biobuzz-performance-title">Season <span class="gradient-text">results.</span></h2>
+        <p>One event in. More to come.</p>
+      </div>
+      <dl class="decode-season-stats">
+        <div><dt>Matches played</dt><dd>5</dd></div>
+        <div><dt>Match wins</dt><dd>3</dd></div>
+        <div><dt>Awards earned</dt><dd>0</dd></div>
+      </dl>
+      <div class="decode-results">
+        <div class="decode-result-panels">
+          <article id="biobuzz-result-matheson" class="decode-result is-current" data-result="matheson" aria-labelledby="biobuzz-result-matheson-title">
+            <div class="decode-result-heading"><h3 id="biobuzz-result-matheson-title">L.A. Matheson Qualifier</h3><span class="decode-result-honor">December 5, 2026</span></div>
+            <dl class="decode-result-stats">
+              <div><dt>Qualification rank</dt><dd>9<span> / 20</span></dd></div>
+              <div><dt>Qualification record</dt><dd>3<span> W · </span>2<span> L</span></dd></div>
+              <div><dt>Avg. alliance match points</dt><dd>65.8</dd></div>
+            </dl>
+            <div class="decode-match-row"><span>QUALIFICATION MATCHES</span><ol class="decode-matches"><li class="decode-match decode-match--w" aria-label="Qualification 2: win" title="Q2 · Win · 62–61">W</li><li class="decode-match decode-match--w" aria-label="Qualification 6: win" title="Q6 · Win · 99–63">W</li><li class="decode-match decode-match--l" aria-label="Qualification 14: loss" title="Q14 · Loss · 80–126">L</li><li class="decode-match decode-match--l" aria-label="Qualification 18: loss" title="Q18 · Loss · 76–104">L</li><li class="decode-match decode-match--w" aria-label="Qualification 24: win" title="Q24 · Win · 52–26">W</li></ol></div>
+            <div class="decode-result-footer"><p>No playoff matches</p><a href="https://ftc-events.firstinspires.org/2026/CABCSUQ/rankings" target="_blank" rel="noopener">Official rankings <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+      </div>
+      <p class="decode-performance-source">Source: <a href="https://ftc-events.firstinspires.org/2026/team/22829" target="_blank" rel="noopener">FIRST’s official Team 22829 results ↗</a>. Season record: 3 wins · 2 losses.</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="footer-brand" href="index.html">BotSquared <span>FTC 22829</span></a><a href="robots.html">Back to robots <span aria-hidden="true">→</span></a></footer>
+  <script src="biobuzz.js" defer></script>
+</body>
+</html>

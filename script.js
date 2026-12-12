@@ -96,7 +96,6 @@ function drawHeroCutout() {
 function showHeroFallback() {
   if (heroUnavailable) return;
   heroUnavailable = true;
-  heroVideo.poster = 'assets/robot-motion-black-poster.webp';
   heroVideo.setAttribute('aria-label', 'BotSquared robot');
   heroVideo.parentElement.classList.remove('cutout-ready');
   configureMotion();
@@ -146,7 +145,7 @@ const videoSpinStart = 80 / 24;
 
 // Leftmost silhouette pixel in a 320px-wide copy of the clip, every six frames.
 // Local file previews can display the clip while denying canvas pixel access.
-const travelEdges = [0, 0, 0, 0, 13, 51, 88, 120, 148, 170, 185, 191];
+const travelEdges = [0, 0, 0, 0, 12, 51, 88, 120, 148, 170, 185, 191];
 function recordedRobotEdge(time) {
   const sample = Math.min(time * 24 / 6, travelEdges.length - 1);
   const index = Math.floor(sample);

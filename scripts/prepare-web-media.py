@@ -40,7 +40,8 @@ def prepare_media(output):
     webp(output, 'botsquared-logo.png', (96, 288), lossless=True)
     webp(output, 'first-tech-challenge-logo.png', (528,), lossless=True)
     webp(output, 'team-group.png', (640, 1210))
-    webp(output, 'robot-front-2026.jpg', (720, 1200, 2400), quality=88)
+    for filename in ('robot-front-2026.jpg', 'biobuzz-angle.jpg'):
+        webp(output, filename, (720, 1200, 2400), quality=88)
 
     for filename in ('award-finalist-alliance.png', 'award-reach.png', 'award-bc-championships.png'):
         webp(output, filename, (640, 1024))

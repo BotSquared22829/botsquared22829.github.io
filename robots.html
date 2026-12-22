@@ -8,6 +8,7 @@
   <title>Robots — BotSquared</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <script src="robots.js" defer></script>
 </head>
 <body class="robots-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,15 +21,18 @@
   <main id="main" class="robots-content wrap" tabindex="-1">
     <h1 class="robots-title">Robot Collection</h1>
     <figure class="robot-card robot-card--biobuzz">
-      <img class="robots-render" src="assets/robot-front-2026-1200.webp" srcset="assets/robot-front-2026-720.webp 720w, assets/robot-front-2026-1200.webp 1200w, assets/robot-front-2026-2400.webp 2400w" sizes="(max-width: 760px) 88vw, min(66vw, 900px)" width="2400" height="1600" alt="Front view of BioBuzz with a red intake, pale rollers and a light red turret above the silver frame." fetchpriority="high">
+      <div class="robot-studio">
+        <img class="robots-render" src="assets/robot-front-2026-1200.webp" srcset="assets/robot-front-2026-720.webp 720w, assets/robot-front-2026-1200.webp 1200w, assets/robot-front-2026-2400.webp 2400w" sizes="(max-width: 760px) 88vw, min(66vw, 900px)" width="2400" height="1600" alt="Front view of BioBuzz with a red intake, pale rollers and a light red turret above the silver frame." fetchpriority="high" draggable="false">
+        <canvas class="robot-smoke" width="300" height="200" aria-hidden="true"></canvas>
+      </div>
       <figcaption class="robot-card-caption">
         <h2>
           <span class="robot-card-label"><img src="assets/first-tech-challenge-logo-528.webp" width="744" height="188" alt="FIRST Tech Challenge"></span>
           <span class="robot-card-name">BioBuzz</span>
-          <span class="robot-card-year">2026</span>
+          <span class="robot-card-year">2026–27</span>
         </h2>
+        <a class="button robot-learn-more" href="biobuzz.html" aria-label="Explore BioBuzz">Explore BioBuzz <span aria-hidden="true">→</span></a>
       </figcaption>
-      <a class="button robot-coming-soon" href="biobuzz.html">Learn More</a>
     </figure>
     <figure class="robot-card robot-card--decode">
       <div class="robot-card-photo">

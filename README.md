@@ -16,7 +16,7 @@ After updating an original image or the About render, run `python3 scripts/prepa
 
 The current BioBuzz renders use the December 12, 2026 Onshape Master Assembly. The studio views and animations share a silver frame, black hardware, red intake, pale rollers, light red turret and red 22829 plates. The robot has no temporary tape or Hyperion covers. The original export and the Blender scenes stay out of the published site.
 
-The editable scenes are local to `output/robot-scene/dec12/`. `BioBuzz - Home.blend` contains the 192-frame, 24 fps homepage animation. `BioBuzz - Studio.blend` has cameras for the front portrait on Robots, the three-quarter portrait on BioBuzz and its three mechanism details. The two portrait originals are `assets/robot-front-2026.jpg` and `assets/biobuzz-angle.jpg`. The 1200×800 details are `assets/biobuzz-intake.webp`, `assets/biobuzz-turret.webp` and `assets/biobuzz-drivetrain.webp`. The earlier `refresh_robot_scenes.py` and `recolor_master_assembly.py` workflows refer to the October export.
+The editable scenes are local to `output/robot-scene/dec12/`. `BioBuzz - Home.blend` contains the 192-frame, 24 fps homepage animation. `BioBuzz - Studio.blend` has cameras for the front portrait, the three-quarter portrait on the BioBuzz timeline and the three mechanism details. The two portrait originals are `assets/robot-front-2026.jpg` and `assets/biobuzz-angle.jpg`. The 1200×800 details are `assets/biobuzz-intake.webp`, `assets/biobuzz-turret.webp` and `assets/biobuzz-drivetrain.webp`. The earlier `refresh_robot_scenes.py` and `recolor_master_assembly.py` workflows refer to the October export.
 
 The initial left-to-right movement receives 1.7 times the scroll distance per video second. The pinned scene is longer so the later turn keeps roughly its previous pace; the entrance distance stays the same across screen sizes.
 
@@ -26,7 +26,29 @@ The About animation uses Blender renders of the colored 2026 Master Assembly. A 
 
 Team, outreach, sponsor, and contact details are based on the supplied website source. Review these before publishing.
 
-The Robots collection links to DeCode, CDC 2025, and CDC 2026 detail pages. DeCode includes a scroll-driven timeline and competition results; without JavaScript, all results remain readable. Detail pages recover to readable content if their scripts fail to load. Reduced motion and viewports too short for pinned content use a linear layout.
+The Robots collection links to BioBuzz, DeCode, CDC 2025, and CDC 2026 detail pages. DeCode includes a scroll-driven timeline and competition results; without JavaScript, all results remain readable. Detail pages recover to readable content if their scripts fail to load. Reduced motion and viewports too short for pinned content use a linear layout.
+
+### BioBuzz and Atmospheric Entry
+
+The BioBuzz card on `robots.html` uses the front studio portrait rendered with the five smoke volumes disabled. `robots.js` draws moving smoke behind the robot and stirs it when the pointer moves. The animation pauses offscreen and in hidden tabs. Reduced motion and JavaScript-free previews show the clean portrait. If the camera or assembly changes, regenerate `assets/biobuzz-smoke-mask.webp` from the same front view using the inverse of the robot's alpha with the room and floor hidden.
+
+On `biobuzz.html`, native scroll controls the paused movie in both directions. The shared scroll hint fades with the opening title. The page reveals Hyperion’s name once the final frame loads and holds that frame for a quarter of the stage height as you scroll. Reduced motion, data saver, missing JavaScript and video errors leave the finished robot visible with a direct movie link. The season timeline keeps its pinned layout when it fits and stacks events on narrow or short screens.
+
+The master is the 288-frame, 24 fps Blender render `atmospheric-entry.mp4`. The website uses the 1080p or 720p version under `assets/biobuzz-entry-*.mp4`. Both use H.264 with a keyframe every five frames, no B-frames and fast start. Keep the frame count and timing when replacing them. The `keys` array in `biobuzz.js` pairs scroll positions with one-based Blender frames. The WebP stills `biobuzz-meteors`, `biobuzz-descent` and `biobuzz-field` are frames 1, 106 and 288. Keep the texture and field credits near the end of the page.
+
+Inside BioBuzz uses a separate 1152×768 studio render, `assets/biobuzz-mechanisms.mp4`. The camera moves in from the three-quarter view and stops at the intake, turret and rear frame. Scrolling or selecting a mechanism heading moves to that view. In the 30 fps movie those views are frames 24, 56 and 104, counting from zero. The local Blender script and frames are under `output/robot-scene/dec12/mechanisms/`. The movie loads as the section approaches. Short screens, reduced motion, data saver, slow connections reported by the browser, video errors and JavaScript-free visits use the three original stills.
+
+The BioBuzz story and timeline use photos from the December 5, 2026 L.A. Matheson Qualifier. The Kickoff panel uses `assets/biobuzz-logo.png`, the full-color vertical BIOBUZZ logo from [FIRST’s season brand downloads](https://www.firstinspires.org/resources/library/season-brand-downloads). Keep the page marked `noindex` and out of `sitemap.xml` until the copy is final.
+
+The qualifier WebPs in `assets/matheson-2026/` come from the team's `B^2 Qualifiers` folder. Each filename ends with the output width in pixels. To replace a photo, apply EXIF orientation, resize proportionally, and export without metadata at WebP quality 86. The originals stay outside the public site.
+
+| Page | Asset names | Original IMG numbers in order |
+| --- | --- | --- |
+| BioBuzz | pit, drivers, hyperion, match | 2561, 2655, 2650, 2551 |
+| Home | team, jersey, launcher | 2530, 2628, 2606 |
+| Home and Outreach | knotbot | 2586 |
+| Team | hall, stands | 2646, 2534 |
+| About | pit-visit | 2615 |
 
 The gallery’s “Meet the Team →” button and the Team navigation link open `team.html`. The supplied group photo leads the page, beside five department cards that fill its height. Each plus button expands a panel across the photo-and-cards area, showing the department’s members in the photo area while every department title and control stays in its original position. The same button or Escape closes it; pressing the button during closing reopens from its current size. Another department’s plus switches the members. The group photo stays rendered beneath the solid expanded surface, so closing reveals it continuously. Spotlight controls highlight each department’s members in the group photo. The roster uses the names, roles, and portraits from the original supplied website; members without portraits use initials. The cards stack below the photo on smaller screens, and JavaScript-free viewing retains the descriptions and full roster without inactive controls.
 

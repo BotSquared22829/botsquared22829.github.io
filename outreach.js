@@ -1,47 +1,81 @@
-const tabList = document.querySelector('.outreach-project-tabs');
-const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-const projects = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+function setupProjects(section) {
+  if (!CSS.supports('selector(:has(*))') || !CSS.supports('width: 1cqi') || !('inert' in HTMLElement.prototype)) return;
 
-function selectProject(selectedTab) {
-  tabList.style.setProperty('--outreach-tab-index', tabs.indexOf(selectedTab));
-  tabs.forEach((tab, index) => {
-    const selected = tab === selectedTab;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    projects[index].hidden = !selected;
+  const list = section.querySelector('.outreach-project-list');
+  const controls = section.querySelector('.project-controls');
+  const status = section.querySelector('.project-status');
+  const panels = [...list.querySelectorAll('.outreach-project')];
+  let current = 0;
+
+  // Use the article headings as the folded labels. All stories remain readable without JS.
+  const projects = panels.map((panel, index) => {
+    const copy = panel.querySelector('.outreach-project-copy');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'project-select';
+    button.setAttribute('aria-controls', copy.id);
+    const label = document.createElement('span');
+    label.textContent = copy.querySelector('h3').textContent;
+    button.append(label);
+    button.addEventListener('click', () => select(index));
+    copy.before(button);
+    return { button, copy };
   });
-}
 
-projects.forEach((project, index) => {
-  project.setAttribute('role', 'tabpanel');
-  project.setAttribute('aria-labelledby', tabs[index].id);
-  project.tabIndex = 0;
-});
-selectProject(tabs[0]);
-tabList.hidden = false;
-
-tabList.addEventListener('click', event => {
-  const tab = event.target.closest('[role="tab"]');
-  if (tab) selectProject(tab);
-});
-
-tabList.addEventListener('keydown', event => {
-  const index = tabs.indexOf(event.target);
-  if (index < 0) return;
-
-  let nextIndex;
-  switch (event.key) {
-    case 'ArrowRight': nextIndex = (index + 1) % tabs.length; break;
-    case 'ArrowLeft': nextIndex = (index + tabs.length - 1) % tabs.length; break;
-    case 'Home': nextIndex = 0; break;
-    case 'End': nextIndex = tabs.length - 1; break;
-    default: return;
+  function select(index) {
+    current = (index + projects.length) % projects.length;
+    projects.forEach(({ button, copy }, i) => {
+      const active = current === i;
+      button.setAttribute('aria-expanded', String(active));
+      button.setAttribute('aria-disabled', String(active));
+      copy.inert = !active;
+    });
+    if (controls.contains(document.activeElement)) {
+      status.textContent = projects[current].copy.textContent.trim();
+    }
   }
 
-  event.preventDefault();
-  selectProject(tabs[nextIndex]);
-  tabs[nextIndex].focus();
-});
+  controls.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => select(current + Number(button.dataset.step)));
+  });
+  section.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || !event.target.matches('button')) return;
+    const focused = projects.findIndex(({ button }) => button === event.target);
+    const start = focused < 0 ? current : focused;
+    switch (event.key) {
+      case 'ArrowRight': case 'ArrowDown': select(start + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': select(start - 1); break;
+      case 'Home': select(0); break;
+      case 'End': select(projects.length - 1); break;
+      default: return;
+    }
+    event.preventDefault();
+    if (focused >= 0) projects[current].button.focus({ preventScroll: true });
+  });
+
+  // Capture horizontal drags on the list so releasing over a panel doesn't also click it.
+  let drag;
+  list.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) drag = { id: event.pointerId, x: event.clientX };
+  });
+  list.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.id || Math.abs(event.clientX - drag.x) < 8) return;
+    list.setPointerCapture(event.pointerId);
+  });
+  list.addEventListener('pointerup', event => {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    if (list.hasPointerCapture(event.pointerId) && Math.abs(dx) > 38) select(current - Math.sign(dx));
+    drag = null;
+  });
+  list.addEventListener('pointercancel', () => { drag = null; });
+
+  select(0);
+  controls.hidden = false;
+  list.classList.add('is-interactive');
+}
+
+setupProjects(document.getElementById('community-projects'));
 
 const trophyStage = document.querySelector('.outreach-trophy-stage');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');

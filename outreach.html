@@ -100,32 +100,41 @@
     <details class="journey-credits wrap"><summary>Imagery credits</summary><p>Contains information licensed under the <a href="https://opendata.vancouver.ca/pages/licence/">Open Government Licence – Vancouver</a> (2022 aerial photography and 2009 building footprints). The opening view uses <a href="https://commons.wikimedia.org/wiki/File:Killarney_Secondary_School_southwest_entrance.jpg">entrance photography by Arnold C</a>, projected onto a reconstruction of the entrance pictured on <a href="https://www.vsb.bc.ca/killarney">Killarney Secondary’s website</a>. Contains modified Copernicus Sentinel data (2024). Regional imagery courtesy of NASA GIBS / MODIS Terra. Globe imagery by <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Earth Observatory</a>.</p></details>
 
     <section tabindex="-1" id="community-projects" class="outreach-projects wrap" aria-labelledby="outreach-projects-title">
-      <h2 id="outreach-projects-title">Community projects</h2>
-      <div class="outreach-project-tabs" role="tablist" aria-labelledby="outreach-projects-title" hidden>
-        <button type="button" role="tab" id="outreach-tab-stem" aria-controls="outreach-stem">STEM Buddies</button>
-        <button type="button" role="tab" id="outreach-tab-collaboration" aria-controls="outreach-collaboration">FTC teams</button>
-        <button type="button" role="tab" id="outreach-tab-fundraising" aria-controls="outreach-fundraising">Fundraising</button>
+      <div class="project-heading">
+        <h2 id="outreach-projects-title">Community projects</h2>
+        <div class="project-controls" hidden>
+          <button type="button" aria-label="Previous project" data-step="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" aria-label="Next project" data-step="1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <span class="project-status" role="status"></span>
       </div>
       <div class="outreach-project-list">
         <article id="outreach-stem" class="outreach-project">
-          <img src="assets/stem-buddies.webp" width="1024" height="576" alt="Two BotSquared team members explain a cipher to students" loading="lazy">
-          <div class="outreach-project-copy">
+          <img src="assets/stem-buddies.webp" width="1024" height="576" alt="Two BotSquared team members explain a cipher to students" loading="lazy" draggable="false">
+          <span class="project-number" aria-hidden="true">01</span>
+          <div id="stem-story" class="outreach-project-copy">
             <h3>STEM Buddies</h3>
-            <p>From decoding ciphers to exploring robotics, we give younger students a chance to try STEM for themselves. We also work with partners like Girls 4 Tech to share hands-on STEM activities.</p>
+            <p>Younger students decode secret messages and try robotics with us. We also run hands-on STEM activities with Girls&nbsp;4&nbsp;Tech.</p>
           </div>
         </article>
         <article id="outreach-collaboration" class="outreach-project">
-          <img src="assets/matheson-2026/knotbot-1440.webp" srcset="assets/matheson-2026/knotbot-720.webp 720w, assets/matheson-2026/knotbot-1440.webp 1440w" sizes="(max-width: 760px) 88vw, min(49vw, 660px)" width="1440" height="810" alt="BotSquared students watch a match in the pits beside KNOTbot’s 22817 banner." loading="lazy">
-          <div class="outreach-project-copy">
-            <h3>Team collaboration</h3>
-            <p>At L.A. Matheson, we joined KNOTbot in their pit to watch matches. We also share ideas with other FTC teams through peer mentorship and FTC News Canada.</p>
+          <img src="assets/matheson-2026/knotbot-1440.webp" srcset="assets/matheson-2026/knotbot-720.webp 720w, assets/matheson-2026/knotbot-1440.webp 1440w" sizes="(max-width: 740px) 88vw, min(58vw, 800px)" width="1440" height="810" alt="BotSquared students watch a match in the pits beside KNOTbot’s 22817 banner." loading="lazy" draggable="false">
+          <span class="project-number" aria-hidden="true">02</span>
+          <div id="teams-story" class="outreach-project-copy">
+            <h3>FTC teams</h3>
+            <p>We joined KNOTbot in the pits at L.A.&nbsp;Matheson to watch matches. We also mentor teams and share their stories through FTC&nbsp;News&nbsp;Canada.</p>
           </div>
         </article>
         <article id="outreach-fundraising" class="outreach-project">
-          <img src="assets/fundraising-krispy-kreme.webp" width="864" height="648" alt="BotSquared team members behind a table at their Krispy Kreme fundraiser" loading="lazy">
-          <div class="outreach-project-copy">
-            <h3>Community fundraising</h3>
-            <p>Fundraisers like our Krispy Kreme sale help us pay for robot parts, tools, and competitions.</p>
+          <img src="assets/fundraising-krispy-kreme.webp" width="864" height="648" alt="BotSquared team members behind a table at their Krispy Kreme fundraiser" loading="lazy" draggable="false">
+          <span class="project-number" aria-hidden="true">03</span>
+          <div id="fundraising-story" class="outreach-project-copy">
+            <h3>Fundraising</h3>
+            <p>Our Krispy Kreme doughnut sale helps cover the cost of robot parts, tools and competitions.</p>
           </div>
         </article>
       </div>

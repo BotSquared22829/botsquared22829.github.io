@@ -2,6 +2,7 @@
 // All copy is local and editable in about.html.
 const introMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const introShortScreen = window.matchMedia('(max-height: 500px)');
+const siteHeader = document.querySelector('.site-header');
 // Skip the opening pause while the thinking animation is commented out.
 const introDelay = document.querySelector('.thinking-sequence') ? 5.7 : 0;
 const robotStory = document.querySelector('.robot-story');
@@ -19,13 +20,14 @@ const robotRevealStart = 0.76;
 const robotBuildStart = 1.16;
 let robotRequestedTime = 0;
 let robotVideoStarted = false;
+let currentStep = -1;
 
 function seekRobotFrame() {
   if (introMotion.matches || introShortScreen.matches || robotVideo.readyState < 2 || robotVideo.seeking || !Number.isFinite(robotVideo.duration)) return;
   const time = Math.min(robotRequestedTime, Math.max(0, robotVideo.duration - 1 / 24));
   if (Math.abs(robotVideo.currentTime - time) > 1 / 48) {
     robotVideo.currentTime = time;
-  } else if (!robotStory.classList.contains('is-build-intro')) {
+  } else if (!robotStory.classList.contains('is-build-intro') && !robotStory.classList.contains('has-cad-video')) {
     // Keep the still in view until the decoder catches up to the requested pose.
     robotStory.classList.add('has-cad-video');
   }
@@ -40,7 +42,7 @@ robotVideo.addEventListener('error', () => {
 
 function setRobotProgress(progress, animated = true) {
   const index = Math.min(robotPhases.length - 1, Math.floor(progress));
-  robotStory.dataset.phase = robotPhases[index];
+  if (robotStory.dataset.phase !== robotPhases[index]) robotStory.dataset.phase = robotPhases[index];
   const reveal = Math.max(0, Math.min(1, (progress - robotRevealStart) / (robotBuildStart - robotRevealStart)));
   const blend = animated ? reveal * reveal * (3 - 2 * reveal) : 1;
   robotStory.style.setProperty('--robot-sketch-opacity', 1 - blend);
@@ -49,7 +51,9 @@ function setRobotProgress(progress, animated = true) {
   // reversing quickly from a later video frame back into the sketch.
   const inBuildIntro = animated && progress <= robotBuildStart;
   robotStory.classList.toggle('is-build-intro', inBuildIntro);
-  if (inBuildIntro || !animated) robotStory.classList.remove('has-cad-video');
+  if ((inBuildIntro || !animated) && robotStory.classList.contains('has-cad-video')) {
+    robotStory.classList.remove('has-cad-video');
+  }
   // Match each video segment to the scroll distance within its story paragraph.
   // Retain only this latest target while the decoder finishes an earlier seek.
   const build = Math.max(0, Math.min(1, (progress - robotBuildStart) / (2 - robotBuildStart)));
@@ -63,6 +67,9 @@ function setRobotProgress(progress, animated = true) {
     robotVideo.src = 'assets/about-robot-web.mp4';
   }
   seekRobotFrame();
+  const activeStep = animated ? index : -1;
+  if (currentStep === activeStep) return;
+  currentStep = activeStep;
   robotSteps.forEach((step, stepIndex) => {
     step.classList.toggle('is-complete', animated && stepIndex < index);
     if (animated && stepIndex === index) step.setAttribute('aria-current', 'step');
@@ -71,6 +78,7 @@ function setRobotProgress(progress, animated = true) {
 }
 
 if (!introMotion.matches && !introShortScreen.matches) {
+  const stage = document.querySelector('.thinking-stage');
   setRobotProgress(0);
   const scrollKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
   const preventIntroScroll = event => {
@@ -107,6 +115,7 @@ if (!introMotion.matches && !introShortScreen.matches) {
     }
     unlockIntroScroll();
     introComplete = true;
+    previousProgress = -1;
     setRobotProgress(2, false);
     // Returning to full motion must not restart the introductory text delays.
     groups.forEach(({ tokens }) => tokens.forEach(token => {
@@ -147,11 +156,15 @@ if (!introMotion.matches && !introShortScreen.matches) {
   });
   document.querySelector('.streamed-copy').classList.add('scroll-reveal-ready');
   document.body.classList.add('story-scroll-ready');
+  let storyStart;
 
   function layOutReveal() {
-    groups.forEach(group => {
-      const { tokens, isParagraph } = group;
-      const positions = tokens.map(token => token.getBoundingClientRect());
+    storyStart = window.scrollY + stage.getBoundingClientRect().top - siteHeader.getBoundingClientRect().height;
+    // Only the heading and lead use the wave. Read both before writing delays.
+    const lines = groups.filter(group => !group.element.classList.contains('paragraph-fade'));
+    const bounds = lines.map(({ tokens }) => tokens.map(token => token.getBoundingClientRect()));
+    lines.forEach(({ tokens, isParagraph }, i) => {
+      const positions = bounds[i];
       const left = Math.min(...positions.map(position => position.left));
       const top = Math.min(...positions.map(position => position.top));
       const width = Math.max(1, Math.max(...positions.map(position => position.left)) - left);
@@ -169,6 +182,7 @@ if (!introMotion.matches && !introShortScreen.matches) {
   paragraphs[0].element.classList.add('is-revealed');
   paragraphs.slice(1).forEach(({ element }) => element.classList.add('paragraph-fade'));
   let previousScroll = window.scrollY;
+  let previousProgress = -1;
   let scrollIntent = false;
   let hasScrolled = false;
   let introComplete = false;
@@ -176,11 +190,11 @@ if (!introMotion.matches && !introShortScreen.matches) {
 
   function updateScrollStory() {
     if (introMotion.matches || introShortScreen.matches || !hasScrolled || !introComplete) return;
-    document.body.classList.add('story-has-scrolled');
-    const stage = document.querySelector('.thinking-stage');
-    const headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
-    const distance = Math.max(0, headerHeight - stage.getBoundingClientRect().top);
+    if (previousProgress < 0) document.body.classList.add('story-has-scrolled');
+    const distance = Math.max(0, window.scrollY - storyStart);
     const progress = Math.min(paragraphs.length - 0.001, distance / (window.innerHeight * 0.9));
+    if (progress === previousProgress) return;
+    previousProgress = progress;
     const active = Math.floor(progress);
     setRobotProgress(progress);
     const fadeProgress = Math.min(1, (progress - active) / 0.62);
@@ -228,15 +242,14 @@ const awards = document.querySelector('.about-awards');
 const awardsStage = awards.querySelector('.awards-stage');
 const awardChapters = [...awards.querySelectorAll('.award-chapter')];
 const awardDates = awardChapters.map(chapter => chapter.querySelector('.award-date').dateTime);
-const awardsMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let awardsPinned = false;
 let awardsFramePending = false;
 let activeAward = -1;
+let awardsStart = 0;
+let awardsTravel = 1;
 
 function updateAwards() {
-  const headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
-  const travel = Math.max(1, awards.offsetHeight - awardsStage.offsetHeight);
-  const progress = Math.max(0, Math.min(1, (headerHeight - awards.getBoundingClientRect().top) / travel));
+  const progress = Math.max(0, Math.min(1, (window.scrollY - awardsStart) / awardsTravel));
   const active = awardsPinned ? Math.min(awardChapters.length - 1, Math.floor(progress * awardChapters.length)) : -1;
   if (active === activeAward) return;
   const dateChanged = active >= 0 && activeAward >= 0 && awardDates[activeAward] !== awardDates[active];
@@ -245,8 +258,8 @@ function updateAwards() {
   awardChapters.forEach((chapter, index) => {
     chapter.classList.toggle('is-active', index === active);
     chapter.classList.toggle('is-changing-date', index === active && dateChanged);
-    if (awardsPinned && index !== active) chapter.setAttribute('aria-hidden', 'true');
-    else chapter.removeAttribute('aria-hidden');
+    if (!awardsPinned || index === active) chapter.removeAttribute('aria-hidden');
+    else if (!chapter.hasAttribute('aria-hidden')) chapter.setAttribute('aria-hidden', 'true');
   });
 }
 
@@ -255,9 +268,13 @@ function layoutAwards() {
   const neededHeight = awards.querySelector('h2').offsetHeight
     + Math.max(...awardChapters.map(chapter => chapter.offsetHeight))
     + parseFloat(styles.rowGap) + parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
-  const availableHeight = window.innerHeight - document.querySelector('.site-header').offsetHeight;
-  awardsPinned = !awardsMotion.matches && neededHeight <= availableHeight;
+  const availableHeight = window.innerHeight - siteHeader.offsetHeight;
+  awardsPinned = !introMotion.matches && neededHeight <= availableHeight;
   awards.classList.toggle('awards-scroll-ready', awardsPinned);
+  if (awardsPinned) {
+    awardsStart = window.scrollY + awards.getBoundingClientRect().top - siteHeader.getBoundingClientRect().height;
+    awardsTravel = Math.max(1, awards.offsetHeight - awardsStage.offsetHeight);
+  }
   updateAwards();
 }
 
@@ -270,7 +287,7 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 window.addEventListener('resize', layoutAwards, { passive: true });
-awardsMotion.addEventListener('change', layoutAwards);
+introMotion.addEventListener('change', layoutAwards);
 document.fonts.ready.then(layoutAwards);
 layoutAwards();
 

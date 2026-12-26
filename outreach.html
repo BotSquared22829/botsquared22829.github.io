@@ -8,8 +8,12 @@
   <title>Outreach — BotSquared</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <script src="assets/outreach-map/cameras.js" defer></script>
-  <script src="outreach.js" defer></script>
+  <link rel="stylesheet" href="outreach.css">
+  <script>
+    // Keep fallback stills out of the initial download while the map initializes.
+    document.documentElement.classList.add('journey-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('journey-pending'));
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +38,7 @@
         <a class="journey-skip" href="#community-projects">Skip to community projects <span aria-hidden="true">↓</span></a>
         <div class="journey-chapters">
           <article id="journey-school" class="journey-chapter" data-stops="school overhead" data-nav="Killarney">
-            <picture class="journey-still"><source width="768" height="896" media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="assets/outreach-map/school-portrait.webp"><img width="1440" height="900" src="assets/outreach-map/school.webp" alt="Street-level view of Killarney Secondary’s main entrance and teal tower"></picture>
+            <picture class="journey-still"><source width="768" height="896" media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="assets/outreach-map/school-portrait.webp"><img width="1440" height="900" src="assets/outreach-map/school.webp" fetchpriority="high" alt="Street-level view of Killarney Secondary’s main entrance and teal tower"></picture>
             <div class="journey-copy">
               <p class="journey-place">Killarney Secondary School</p>
               <h1 id="outreach-title">Outreach</h1>
@@ -180,5 +184,7 @@
     </section>
   </main>
   <footer class="site-footer wrap"><a class="footer-brand" href="index.html">BotSquared <span>FTC 22829</span></a><a href="index.html">Back to home</a></footer>
+  <script data-inline src="assets/outreach-map/cameras.js" defer></script>
+  <script data-inline src="outreach.js" defer></script>
 </body>
 </html>

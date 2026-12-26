@@ -36,11 +36,10 @@ function smokeNoise() {
   };
 }
 
-function initSmoke(canvas, mask) {
+function initSmoke(canvas, mask, reduced) {
   const context = canvas.getContext('2d');
   if (!context) return;
   const studio = canvas.parentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { width, height } = canvas;
   const pixels = context.createImageData(width, height);
   // putImageData replaces the whole frame. Then clip it to the space around
@@ -174,6 +173,14 @@ function initSmoke(canvas, mask) {
   }).observe(studio);
 }
 
-const smokeMask = new Image();
-smokeMask.onload = () => initSmoke(document.querySelector('.robot-smoke'), smokeMask);
-smokeMask.src = 'assets/biobuzz-smoke-mask.webp';
+// Static visits need neither the mask download nor the simulation buffers.
+const smokeMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function loadSmoke() {
+  if (smokeMotion.matches) return;
+  smokeMotion.removeEventListener('change', loadSmoke);
+  const mask = new Image();
+  mask.onload = () => initSmoke(document.querySelector('.robot-smoke'), mask, smokeMotion);
+  mask.src = 'assets/biobuzz-smoke-mask.webp';
+}
+if (smokeMotion.matches) smokeMotion.addEventListener('change', loadSmoke);
+else loadSmoke();

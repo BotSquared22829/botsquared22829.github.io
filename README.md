@@ -6,11 +6,25 @@ Run `npm run dev` and open http://127.0.0.1:5173. Run `npm run check` for JavaSc
 
 Robot-rendering helper checks run with `python3 -m unittest discover -s scripts/tests -p 'test_*.py'`. These exercise encoder validation and cleanup without launching Blender or changing rendered assets.
 
-The page also works by opening `index.html` directly. It features a pinned robot-video scene, a three-chapter robot-building story, progressive text reveals, photo parallax, and a glass navigation bar with reading progress. Scrolling remains native; animation frames run only while scrolling or settling.
+The page also works by opening `index.html` directly. It features a pinned robot-video scene, competition-day photos, a pinned lineup of all four robots, outreach stories, and a sticky navigation bar with reading progress. Scrolling remains native. Animation frames run only while scrolling or settling.
 
-The navigation and chapter controls support keyboards. Reduced motion and no JavaScript present the full story in a linear layout. Short screens keep the opening video pinned and show the robot chapters in a linear layout. Reduced-motion preferences can be changed while the page is open. The About navigation link and the delayed “Learn More →” video button open `about.html`, a team introduction with a robot outline that progresses from sketch to build to competition.
+`style.css` contains the shared page layout, typography, navigation, controls, and reduced-motion defaults. Each page links its own styles alongside it. The homepage uses `home.css`, DeCode and BioBuzz share `season.css`, and the two CDC pages share `cdc.css`.
+
+The navigation and robot lineup support keyboards. Reduced motion and no JavaScript present the full story in a linear layout. Short screens keep the opening video pinned and show the robots in a plain grid. Reduced-motion preferences can be changed while the page is open. The About navigation link and the delayed “Learn More →” video button open `about.html`, a team introduction with a robot outline that progresses from sketch to build to competition.
 
 The opening scene uses `assets/robot-motion-2026.mp4`, a Blender animation on pure black. A centered still of the finished robot appears in the static layout and when video is unavailable. Home-page loads begin at the top of the story; section links and back/forward cache navigation retain their destination. The video starts loading during the opening scroll and uses a fast-start MP4 with a keyframe for every frame. It slides into the viewport at a consistent size, then stays fixed while scrolling seeks through the video in either direction. Once playback finishes, scrolling continues into the team section. The video keeps its original 16:9 proportions and stays centered, using up to 90% of the viewport width or stage height. Its display width is capped at 1280 pixels, and the cutout is drawn at the video's native resolution. The pinned stage tracks the current viewport height. Reduced motion and no JavaScript retain native video controls. The preview server supports MP4 byte-range requests for seeking.
+
+The homepage lineup rolls the four robots across one floor as the page scrolls. `script.js` sets `--d` on each `.lineup-robot`: 0 is center stage, 1 is waiting on the right and -1 has left. `--lean` tips the frame slightly as it starts and stops. If scrolling stops between two robots, the nearer one finishes parking. The names above jump to a robot, and touch screens can swipe sideways.
+
+To add a robot, add an `article` and a matching button in the same order, update the heading, and lengthen `.lineup-moving .lineup` in `home.css`. Set these on the article:
+
+* `--ratio` is image width divided by height, `--size` scales the robot, and `--drop` offsets empty space below the wheels.
+* `--footprint` lists the corners of the floor shadow as percentages of the image.
+* `--wheel-1` to `--wheel-4` place a dark patch where each wheel touches the floor. Their box is 15% wider on each side and 10% taller than the image, so a wheel at x%, y% of the image is `(x + 15) / 1.3` and `y / 1.1`. Repeat a wheel if fewer than four are visible.
+
+Hyperion's cutout, `assets/robot-hyperion-cutout-*.webp`, is cropped from the transparent December studio render.
+
+Direct links below the homepage opening skip the movie until the reader scrolls back toward it. While the decoder seeks, `home.css` positions the existing poster at the final pose. If you replace the movie, check the poster offsets against the new last frame and update the frame number in `script.js`.
 
 After updating an original image or the About render, run `python3 scripts/prepare-web-media.py` with Pillow and FFmpeg installed to regenerate the checked-in WebP images and the About fast-start MP4. The About video starts loading during the Sketch stage and uses a keyframe every six frames. Viewing the static About layout needs only images.
 
@@ -32,7 +46,9 @@ The Robots collection links to BioBuzz, DeCode, CDC 2025, and CDC 2026 detail pa
 
 The BioBuzz card on `robots.html` uses the front studio portrait rendered with the five smoke volumes disabled. `robots.js` draws moving smoke behind the robot and stirs it when the pointer moves. The animation pauses offscreen and in hidden tabs. Reduced motion and JavaScript-free previews show the clean portrait. If the camera or assembly changes, regenerate `assets/biobuzz-smoke-mask.webp` from the same front view using the inverse of the robot's alpha with the room and floor hidden.
 
-On `biobuzz.html`, native scroll controls the paused movie in both directions. The shared scroll hint fades with the opening title. The page reveals Hyperion’s name once the final frame loads and holds that frame for a quarter of the stage height as you scroll. Reduced motion, data saver, missing JavaScript and video errors leave the finished robot visible with a direct movie link. The season timeline keeps its pinned layout when it fits and stacks events on narrow or short screens.
+On `biobuzz.html`, `biobuzz-swarm.js` draws the seven-cell emblem and reshapes its particles into the live heading over 2.85 seconds. Clicking, pressing a key or scrolling skips the intro. The first scroll also advances the film. Visitors who follow a section link, use Back or Forward, or enable reduced motion or data saver bypass the intro.
+
+Native scroll controls the paused movie in both directions. The shared scroll hint fades with the opening title. The page reveals Hyperion’s name once the final frame loads and holds that frame for a quarter of the stage height as you scroll. Direct links below the opening use the full-size final still until a visitor scrolls back toward the film. Reduced motion, data saver, missing JavaScript and video errors leave the finished robot visible with a direct movie link. The season timeline keeps its pinned layout when it fits and stacks events on narrow or short screens.
 
 The master is the 288-frame, 24 fps Blender render `atmospheric-entry.mp4`. The website uses the 1080p or 720p version under `assets/biobuzz-entry-*.mp4`. Both use H.264 with a keyframe every five frames, no B-frames and fast start. Keep the frame count and timing when replacing them. The `keys` array in `biobuzz.js` pairs scroll positions with one-based Blender frames. The WebP stills `biobuzz-meteors`, `biobuzz-descent` and `biobuzz-field` are frames 1, 106 and 288. Keep the texture and field credits near the end of the page.
 
@@ -44,15 +60,19 @@ The qualifier WebPs in `assets/matheson-2026/` come from the team's `B^2 Qualifi
 
 | Page | Asset names | Original IMG numbers in order |
 | --- | --- | --- |
-| BioBuzz | pit, drivers, hyperion, match | 2561, 2655, 2650, 2551 |
-| Home | team, jersey, launcher | 2530, 2628, 2606 |
+| Home | team, jersey | 2530, 2628 |
+| Home and BioBuzz | match, pit, drivers, hyperion | 2551, 2561, 2655, 2650 |
+| Home and Team | stands, hall | 2534, 2646 |
 | Home and Outreach | knotbot | 2586 |
-| Team | hall, stands | 2646, 2534 |
-| About | pit-visit | 2615 |
+| Home and About | pit-visit | 2615 |
 
-The gallery’s “Meet the Team →” button and the Team navigation link open `team.html`. The supplied group photo leads the page, beside five department cards that fill its height. Each plus button expands a panel across the photo-and-cards area, showing the department’s members in the photo area while every department title and control stays in its original position. The same button or Escape closes it; pressing the button during closing reopens from its current size. Another department’s plus switches the members. The group photo stays rendered beneath the solid expanded surface, so closing reveals it continuously. Spotlight controls highlight each department’s members in the group photo. The roster uses the names, roles, and portraits from the original supplied website; members without portraits use initials. The cards stack below the photo on smaller screens, and JavaScript-free viewing retains the descriptions and full roster without inactive controls.
+The homepage photo slider loops in both directions. To add, remove or reorder photos, edit the `<figure>` elements in `.slider-track` in `index.html`. The count and the loop update themselves. The photos drift slowly while they are on screen, wait five seconds after a visitor moves them, and stop with the pause button. With reduced motion they start paused. The speed is set in `drift()` in `script.js`. Keep each image's real `width` and `height`, because the slider sizes each photo from them.
+
+The homepage’s “Meet the team →” link and the Team navigation link open `team.html`. The supplied group photo leads the page, beside five department cards that fill its height. Each plus button expands a panel across the photo-and-cards area, showing the department’s members in the photo area while every department title and control stays in its original position. The same button or Escape closes it; pressing the button during closing reopens from its current size. Another department’s plus switches the members. The group photo stays rendered beneath the solid expanded surface, so closing reveals it continuously. Spotlight controls highlight each department’s members in the group photo. The roster uses the names, roles, and portraits from the original supplied website; members without portraits use initials. The cards stack below the photo on smaller screens, and JavaScript-free viewing retains the descriptions and full roster without inactive controls.
 
 ## Editing the Outreach journey
+
+Links to Community projects, awards, and contact leave the map video unloaded until the visitor returns to the map. Opening the map or a camera chapter starts buffering immediately. The static chapters keep their original stills for reduced motion, short screens, disabled JavaScript, and video failures.
 
 The opening of `outreach.html` starts at eye height facing Killarney Secondary’s main entrance. A wheel gesture, vertical swipe, or arrow key moves one stop at a time. The camera rises above the school, passes KNOTbot and Metro Vancouver, then pulls back to Canada and Earth. Each view holds until the next gesture. Chapter links jump directly to their views. The chapter copy, logos, links, venue pins, and event results are HTML. The media and camera projections are packaged with the site, including for direct file previews.
 
@@ -96,6 +116,8 @@ The school and venue coordinates use the [BC Address Geocoder](https://geocoder.
 The organization site repository is `BotSquared22829/botsquared22829.github.io` and its address is https://botsquared22829.github.io/.
 
 The `Publish website` workflow checks, tests, and builds each push to `main`, then publishes when the repository is public and Pages is configured to use GitHub Actions. `npm run build` produces `_site/` containing all HTML pages and their referenced assets. The build discovers page, stylesheet, and media dependencies, and fails on missing files before replacing a previous successful build. Content-based CSS and JavaScript URL versions prevent browsers from reusing stale code after updates. Local server code and robot rendering scripts are excluded from the published website.
+
+The build embeds page setup scripts marked `<script data-inline src="page.js" defer></script>` in place. Keep these tags after the footer so all the elements they need are available before setup runs. The source pages still load their scripts directly for local previews. Use ordinary script tags for shared code that can be cached across pages.
 
 GitHub Free requires a public repository for Pages. In repository Settings → Pages, select **GitHub Actions** as the source. The workflow can also be run manually from the Actions tab.
 

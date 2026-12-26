@@ -1,0 +1,28 @@
+.detail-pending .cdc-content.is-initializing { visibility: hidden; }
+.cdc-content.is-initializing * { transition: none !important; }
+.cdc-hero { min-height: calc(100svh - var(--header)); display: grid; justify-items: center; align-items: center; gap: 72px; padding-block: 64px 36px; text-align: center; }
+.cdc-title-stack { position: relative; width: 100%; }
+.cdc-opening h1 { max-width: 18ch; margin-inline: auto; font-size: clamp(40px, 7vw, 88px); line-height: 1.08; }
+.cdc-subtitle { margin-top: 1px; color: var(--muted); font-size: clamp(14px, 1.5vw, 18px); line-height: 1.5; letter-spacing: .12em; }
+.cdc-story { padding-block: clamp(72px, 12vw, 160px); }
+.cdc-story h2 span { color: var(--red); }
+.cdc-firetruck { display: grid; grid-template-rows: 1fr; }
+.cdc-firetruck-inner { min-height: 0; overflow: hidden; }
+.cdc-firetruck h2 { margin: 0; padding-top: 13px; font-size: clamp(48px, 8vw, 104px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; white-space: nowrap; color: var(--red); }
+.has-cdc-scroll .cdc-intro { height: calc((100svh - var(--header)) * 1.65); }
+.has-cdc-scroll .cdc-hero { position: sticky; top: var(--header); height: calc(100svh - var(--header)); grid-template-rows: 1fr auto; gap: 48px; }
+.has-cdc-scroll .cdc-title-stack { grid-area: 1 / 1; }
+.has-cdc-scroll .cdc-firetruck { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .85s var(--ease), opacity .3s ease, visibility .85s; }
+.has-cdc-scroll .cdc-scroll-indicator { grid-area: 2 / 1; }
+.has-cdc-scroll.is-firetruck-visible .cdc-firetruck { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .85s var(--ease), opacity .65s ease .2s, visibility 0s; }
+.has-cdc-scroll.is-firetruck-visible .cdc-scroll-indicator { opacity: 0; visibility: hidden; pointer-events: none; }
+.cdc-story p { color: #fff; }
+.cdc-outcome { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 7vw, 96px); max-width: 1060px; margin-inline: auto; padding-top: 32px; }
+.cdc-outcome h2 { margin-inline: 0; text-align: left; }
+.cdc-outcome-image { width: min(100%, 380px); height: auto; justify-self: center; }
+.cdc-evolution { max-width: 760px; margin-inline: auto; padding-top: 32px; }
+@media (max-width: 700px) {
+  .cdc-outcome { grid-template-columns: 1fr; gap: 48px; }
+  .cdc-outcome h2 { text-align: center; }
+  .cdc-outcome-image { width: min(100%, 300px); }
+}

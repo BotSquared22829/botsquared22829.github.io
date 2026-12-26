@@ -15,6 +15,8 @@ let revealed = false;
 let scrollFrame = 0;
 let focusTitle = false;
 let scrollEnabled = false;
+let start = 0;
+let threshold = 0;
 
 history.scrollRestoration = 'manual';
 
@@ -23,31 +25,23 @@ function resetToTop() {
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
-function geometry() {
-  const header = document.querySelector('.site-header').getBoundingClientRect().height;
-  return {
-    start: content.getBoundingClientRect().top + window.scrollY - header,
-    threshold: Math.min(180, Math.max(90, hero.offsetHeight * .16)),
-  };
-}
-
 function updateTitle() {
   scrollFrame = 0;
   if (!scrollEnabled) return;
-  const { start, threshold } = geometry();
   const distance = window.scrollY - start;
   const wasRevealed = revealed;
   if (distance >= threshold) revealed = true;
   else if (distance <= threshold * .45) revealed = false;
+  if (!revealed && document.activeElement === firetruck) content.focus({ preventScroll: true });
+  if (wasRevealed === revealed && firetruck.hasAttribute('aria-hidden')) return;
   content.classList.toggle('is-firetruck-visible', revealed);
   firetruck.setAttribute('aria-hidden', String(!revealed));
   indicator.tabIndex = revealed ? -1 : 0;
-  if (!revealed && document.activeElement === firetruck) content.focus({ preventScroll: true });
   if (wasRevealed && !revealed) focusTitle = false;
 }
 
 function queueTitle() {
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateTitle);
+  if (scrollEnabled && !scrollFrame) scrollFrame = requestAnimationFrame(updateTitle);
 }
 
 function configureMotion() {
@@ -72,14 +66,19 @@ function configureMotion() {
     content.classList.remove('is-firetruck-visible');
     revealed = false;
     focusTitle = false;
-  } else updateTitle();
+  } else {
+    // These dimensions stay fixed while the title is pinned.
+    const header = document.querySelector('.site-header').getBoundingClientRect().height;
+    start = content.getBoundingClientRect().top + window.scrollY - header;
+    threshold = Math.min(180, Math.max(90, hero.offsetHeight * .16));
+    updateTitle();
+  }
 }
 
 indicator.addEventListener('click', event => {
   if (!scrollEnabled) return;
   event.preventDefault();
   focusTitle = true;
-  const { start, threshold } = geometry();
   window.scrollTo({ top: start + threshold + 24, behavior: 'smooth' });
 });
 firetruck.addEventListener('transitionend', event => {
@@ -100,7 +99,6 @@ window.addEventListener('pageshow', event => {
     if (Number.isFinite(position)) window.scrollTo({ top: position, behavior: 'instant' });
     else if (initialTarget) {
       if (scrollEnabled && firetruck.contains(initialTarget)) {
-        const { start, threshold } = geometry();
         window.scrollTo({ top: start + threshold + 24, behavior: 'instant' });
       } else initialTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
     } else resetToTop();

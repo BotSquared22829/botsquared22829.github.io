@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sitemapEntities = { amp: '&', apos: "'", gt: '>', lt: '<', quot: '"' };
 const htmlReferences = /(?<![\w:-])(src|href|poster|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+const inlineScripts = /<script data-inline src="([^"]+)" defer><\/script>/g;
 const cssReferences = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)]*))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')/gi;
 
 function references(source, extension) {
@@ -60,6 +61,7 @@ export async function buildSite(directory = root) {
   const files = new Set([...pages, ...entries.filter(file => file === 'robots.txt' || file === 'sitemap.xml')]);
   const documents = new Map();
   const codeVersions = new Map();
+  const scripts = new Map();
   // Walk references before replacing the previous build, including nested CSS assets.
   for (const file of files) {
     const source = path.join(documentRoot, file);
@@ -69,10 +71,13 @@ export async function buildSite(directory = root) {
     const extension = path.extname(file);
     if (!['.html', '.css', '.js'].includes(extension)) continue;
     const content = await readFile(source, 'utf8');
+    if (extension === '.js') scripts.set(file, content);
     if (extension === '.html') documents.set(file, content);
     else codeVersions.set(file, createHash('sha256').update(content).digest('hex').slice(0, 12));
     for (const reference of references(content, extension)) {
-      const dependency = localFile(reference, file);
+      // Classic scripts set media URLs relative to the page, even if the script
+      // itself lives under assets/. All public HTML pages are at the root.
+      const dependency = localFile(reference, extension === '.js' ? 'index.html' : file);
       if (dependency) files.add(dependency);
     }
   }
@@ -99,7 +104,17 @@ export async function buildSite(directory = root) {
         query.set('v', version);
         return attribute.replace(reference, `${pathname}?${query.toString().replaceAll('&', '&amp;')}${hash}`);
       });
-      await writeFile(path.join(staging, file), versioned);
+      // These page-specific scripts follow the markup they initialize. Ship them
+      // in the first response so the static layout needn't paint before setup.
+      // Version URLs first so text inside JavaScript is never parsed as HTML.
+      const page = versioned.replace(inlineScripts, (_, reference) => {
+        const script = scripts.get(localFile(reference, file));
+        if (script === undefined || /<\/script\b|<!--/i.test(script)) {
+          throw new Error(`Cannot safely inline script in ${file}: ${reference}`);
+        }
+        return `<script>\n${script}\n</script>`;
+      });
+      await writeFile(path.join(staging, file), page);
     }
     if (files.has('sitemap.xml')) {
       const xml = await readFile(path.join(staging, 'sitemap.xml'), 'utf8');

@@ -43,6 +43,22 @@ function initEntry(hero) {
   let wanted = 1;
   let issued = 0;
   let needsAmbient = false;
+  const target = document.getElementById(location.hash.slice(1));
+  const linkedBelow = target && !hero.contains(target) && !target.contains(hero);
+
+  function loadEntry() {
+    const compact = matchMedia('(max-width: 1024px)').matches || ['2g', 'slow-2g', '3g'].includes(connection?.effectiveType);
+    video.preload = 'auto';
+    video.src = compact ? 'assets/biobuzz-entry-720.mp4' : 'assets/biobuzz-entry-1080.mp4';
+  }
+
+  // Ignore the header and scroll padding above a linked section. Start loading
+  // as the end of the stage comes back into view, before the pinned hold ends.
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    if (!enabled || !entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadEntry();
+  }, { rootMargin: '-100px 0px 0px' }) : null;
 
   // Keep only the newest target when gestures arrive faster than the decoder.
   function seek() {
@@ -55,7 +71,8 @@ function initEntry(hero) {
     if (!enabled || video.readyState < 2 || video.seeking) return;
     // Extend the colors of the current frame into the margins of tall and ultrawide screens.
     if (ambient && needsAmbient) ambient.drawImage(video, 0, 0, 48, 27);
-    stage.classList.add('has-frame');
+    if (video.hasAttribute('poster')) video.removeAttribute('poster');
+    if (!stage.classList.contains('has-frame')) stage.classList.add('has-frame');
     // Wait for the final seek to finish, including when scrolling past several frames at once.
     showName(issued === finalFrame && wanted === finalFrame);
     seek();
@@ -84,6 +101,7 @@ function initEntry(hero) {
     stage.style.setProperty('--framing', width + '%');
     stage.style.setProperty('--pan', pan + '%');
     stage.style.setProperty('--lift', lift + '%');
+    if (video.hasAttribute('poster')) showName(frame === finalFrame);
     seek();
   }
 
@@ -100,6 +118,7 @@ function initEntry(hero) {
     distance = Math.max(1, hero.offsetHeight - stage.offsetHeight - hold);
     const ratio = stage.clientWidth / stage.clientHeight;
     needsAmbient = ratio < 1.6 || ratio > 1.98;
+    if (video.hasAttribute('poster')) showName(wanted === finalFrame);
     present();
     queue();
   }
@@ -117,8 +136,10 @@ function initEntry(hero) {
     else if (!enabled) window.scrollTo(0, start);
     if (!enabled) {
       lastProgress = -1;
+      observer?.disconnect();
       window.removeEventListener('scroll', queue);
       stage.classList.remove('has-frame');
+      video.removeAttribute('poster');
       showName(false);
       stage.style.removeProperty('--intro');
       if (!video.error) {
@@ -128,9 +149,13 @@ function initEntry(hero) {
       issued = 0;
       return;
     }
-    const compact = matchMedia('(max-width: 1024px)').matches || ['2g', 'slow-2g', '3g'].includes(connection?.effectiveType);
-    video.preload = 'auto';
-    video.src = compact ? 'assets/biobuzz-entry-720.mp4' : 'assets/biobuzz-entry-1080.mp4';
+    if (observer && (below || linkedBelow)) {
+      // The full-size final still covers the hold while the first seek completes.
+      video.poster = 'assets/biobuzz-field.webp';
+      stage.classList.add('has-frame');
+      // An earlier observation can see the top before the browser follows the fragment.
+      if (document.readyState === 'complete') observer.observe(hero);
+    } else loadEntry();
     window.addEventListener('scroll', queue, { passive: true });
     measure();
   }
@@ -143,7 +168,10 @@ function initEntry(hero) {
   reduced.addEventListener('change', configure);
   connection?.addEventListener?.('change', configure);
   window.addEventListener('resize', measure);
-  window.addEventListener('pageshow', measure);
+  window.addEventListener('pageshow', () => {
+    measure();
+    if (enabled && !video.hasAttribute('src')) observer?.observe(hero);
+  });
   configure();
 }
 
@@ -270,11 +298,18 @@ function initMechanisms(scene) {
   }
 
   // Wait until the reader gets near the tour before loading another movie.
-  const observer = new IntersectionObserver(entries => {
-    if (!enabled || !entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    video.preload = 'auto';
-    video.src = 'assets/biobuzz-mechanisms.mp4';
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!enabled) return;
+    if (entry.isIntersecting) {
+      if (!video.src) {
+        video.preload = 'auto';
+        video.src = 'assets/biobuzz-mechanisms.mp4';
+      }
+      window.addEventListener('scroll', queue, { passive: true });
+    } else {
+      window.removeEventListener('scroll', queue);
+    }
+    update();
   }, { rootMargin: '100% 0px' });
 
   function configure() {
@@ -292,8 +327,7 @@ function initMechanisms(scene) {
         item.querySelector('h3').replaceChildren(enabled ? buttons[i] : buttons[i].textContent);
       });
       if (enabled) {
-        if (!video.src) observer.observe(scene);
-        window.addEventListener('scroll', queue, { passive: true });
+        observer.observe(scene);
       } else {
         observer.disconnect();
         window.removeEventListener('scroll', queue);
@@ -343,9 +377,9 @@ if (content && scene && stage) {
   let markers = [];
   let span = 1;
   let current = -1;
+  let previousProgress = -1;
   let frame = 0;
-
-  const header = () => document.querySelector('.site-header').getBoundingClientRect().height;
+  let headerHeight, stageHeight;
 
   function setPanels(active) {
     panels.forEach((panel, index) => {
@@ -366,10 +400,11 @@ if (content && scene && stage) {
   function update() {
     frame = 0;
     if (!pinned) return;
-    const stageHeight = stage.offsetHeight;
-    const scrolled = (window.scrollY + header() - (scene.getBoundingClientRect().top + window.scrollY)) / stageHeight;
+    const scrolled = (headerHeight - scene.getBoundingClientRect().top) / stageHeight;
     const steps = Math.max(1, items.length - 1) * STEP;
     const progress = Math.min(1, Math.max(0, (scrolled - HOLD) / steps));
+    if (progress === previousProgress) return;
+    previousProgress = progress;
     let active = 0;
     items.forEach((item, index) => {
       const reached = progress + .0001 >= (markers[index] - markers[0]) / span;
@@ -384,7 +419,7 @@ if (content && scene && stage) {
   }
 
   function queue() {
-    if (!frame) frame = requestAnimationFrame(update);
+    if (pinned && !frame) frame = requestAnimationFrame(update);
   }
 
   function configure() {
@@ -394,12 +429,15 @@ if (content && scene && stage) {
     if (pinned) pinned = stage.scrollHeight <= stage.clientHeight + 1;
     content.classList.toggle('has-biobuzz-timeline', pinned);
     current = -1;
+    previousProgress = -1;
     if (pinned) {
+      headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
+      stageHeight = stage.offsetHeight;
       markers = items.map(item => item.offsetTop);
       span = Math.max(1, markers.at(-1) - markers[0]);
       list.style.setProperty('--timeline-length', `${span}px`);
       const steps = Math.max(1, items.length - 1) * STEP;
-      scene.style.height = `${stage.offsetHeight * (1 + HOLD * 2 + steps)}px`;
+      scene.style.height = `${stageHeight * (1 + HOLD * 2 + steps)}px`;
       update();
     } else {
       scene.style.removeProperty('height');
@@ -429,7 +467,7 @@ function hyperionReveal(canvas, video) {
 
   let width, height;
   return visible => {
-    canvas.hidden = !visible;
+    if (canvas.hidden === visible) canvas.hidden = !visible;
     if (!visible) return;
     const bounds = canvas.getBoundingClientRect();
     if (width === bounds.width && height === bounds.height) return;

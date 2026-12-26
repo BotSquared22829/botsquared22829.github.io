@@ -67,6 +67,32 @@ test('build includes all pages and search files and follows referenced assets', 
   assert(!published.includes('notes.txt'));
 });
 
+test('inline page scripts run in source order and keep their assets and literal strings', async t => {
+  const html = '<main></main><script data-inline src="assets/camera.js" defer></script>'
+    + '<script data-inline src="map.js" defer></script><script src="common.js" defer></script>';
+  const camera = 'const clip = "assets/movie.mp4";';
+  const map = 'const label = \'src="common.js"\';';
+  const root = await fixture(t, {
+    'index.html': html, 'assets/camera.js': camera, 'map.js': map,
+    'assets/movie.mp4': 'movie', 'common.js': 'const shared = true;',
+  });
+  await buildSite(root);
+  const page = await readFile(path.join(root, '_site/index.html'), 'utf8');
+  assert(page.startsWith(`<main></main><script>\n${camera}\n</script><script>\n${map}\n</script>`));
+  assert.match(page, /<script src="common\.js\?v=[a-f0-9]{12}" defer><\/script>/);
+  assert.equal(await readFile(path.join(root, '_site/assets/movie.mp4'), 'utf8'), 'movie');
+  assert.equal(await readFile(path.join(root, 'index.html'), 'utf8'), html);
+});
+
+test('unsafe inline script text cannot truncate a page or replace a working build', async t => {
+  const root = await fixture(t, {
+    'index.html': '<script data-inline src="page.js" defer></script>',
+    'page.js': 'const close = "</ScRiPt>";', '_site/index.html': 'previous build',
+  });
+  await assert.rejects(buildSite(root), /Cannot safely inline/);
+  assert.equal(await readFile(path.join(root, '_site/index.html'), 'utf8'), 'previous build');
+});
+
 test('missing references fail without replacing the previous successful build', async t => {
   const root = await fixture(t, { 'index.html': '<img src="assets/missing.png">', '_site/index.html': 'previous build' });
   await assert.rejects(buildSite(root), /ENOENT/);

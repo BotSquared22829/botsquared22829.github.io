@@ -8,8 +8,20 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Follow BioBuzz from a meteor shower to the field. Explore the design and results of BotSquared’s 2026–27 FIRST Tech Challenge robot.">
   <title>BioBuzz — BotSquared</title>
+  <script>
+    // Keep the static heading from flashing before the first animation frame.
+    if (window === window.top && !location.hash && !navigator.connection?.saveData &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('swarm-pending');
+      // A failed or slow script must never hold up the page.
+      setTimeout(() => document.documentElement.classList.remove('swarm-pending'), 900);
+    }
+  </script>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="season.css">
+  <link rel="stylesheet" href="biobuzz.css">
 </head>
 <body class="robots-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -164,6 +176,7 @@
     </details>
   </main>
   <footer class="site-footer wrap"><a class="footer-brand" href="index.html">BotSquared <span>FTC 22829</span></a><a href="robots.html">Back to robots <span aria-hidden="true">→</span></a></footer>
-  <script src="biobuzz.js" defer></script>
+  <script data-inline src="biobuzz.js" defer></script>
+  <script data-inline src="biobuzz-swarm.js" defer></script>
 </body>
 </html>

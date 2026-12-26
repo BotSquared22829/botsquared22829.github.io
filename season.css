@@ -1,0 +1,79 @@
+.decode-story { padding-block: clamp(72px, 12vw, 160px); border-top: 1px solid var(--line); }
+.decode-timeline-layout { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 1.6fr); align-items: center; gap: clamp(32px, 6vw, 80px); max-width: 1060px; margin: 36px auto 0; }
+.decode-timeline { --timeline-row-height: 56px; position: relative; display: grid; grid-template-columns: 1fr; gap: 20px; margin: 0; padding: 0 30px 0 0; list-style: none; }
+.decode-timeline::before, .decode-timeline::after { content: ""; position: absolute; top: 11px; right: 5px; width: 2px; height: var(--timeline-length, calc(100% - var(--timeline-row-height))); transform-origin: top; }
+.decode-timeline::before { background: #aaaab2; }
+.decode-timeline::after { background: var(--red); transform: scaleY(var(--timeline-progress, 1)); }
+.decode-timeline-item { --marker-delay: .15s; position: relative; z-index: 1; min-height: var(--timeline-row-height); padding: 0; text-align: right; }
+.decode-timeline-item:nth-child(2) { --marker-delay: .37s; }
+.decode-timeline-item:nth-child(3) { --marker-delay: .59s; }
+.decode-timeline-item:nth-child(4) { --marker-delay: .81s; }
+.decode-timeline-item:nth-child(5) { --marker-delay: 1.03s; }
+.decode-timeline-item:nth-child(6) { --marker-delay: 1.25s; }
+.decode-timeline-marker { position: absolute; top: 5px; right: -30px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); overflow: visible; }
+.decode-timeline-marker circle { fill: none; stroke-width: 2; }
+.decode-marker-track { stroke: #aaaab2; }
+.decode-marker-progress { stroke: var(--red); stroke-linecap: round; stroke-dasharray: 32 32; stroke-dashoffset: 0; }
+.decode-timeline-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; line-height: 1.4; font-weight: 600; letter-spacing: .16em; }
+.decode-timeline-item h3 { font-size: clamp(24px, 2.5vw, 28px); line-height: 1.15; font-weight: 550; letter-spacing: -.035em; }
+.decode-timeline-item p { margin: 12px 0 0; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.5; }
+.decode-timeline-item.is-current h3 { color: var(--red); }
+.decode-event-panel + .decode-event-panel { margin-top: 48px; }
+.decode-event-media { position: relative; margin-bottom: 30px; aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 16px; background: #101012; overflow: hidden; }
+.decode-event-media img { width: 100%; height: 100%; object-fit: cover; }
+.decode-event-media figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 24px 16px 12px; background: linear-gradient(transparent, #000d); color: #ddd; font-size: 11px; line-height: 1.4; }
+.decode-event-placeholder { display: grid; place-items: center; color: var(--muted); font-size: 13px; letter-spacing: .02em; }
+.decode-event-panel h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 550; line-height: 1.1; letter-spacing: -.045em; }
+.decode-event-panel p { max-width: none; margin: 16px 0 0; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; }
+@media (max-width: 760px) {
+  .decode-timeline-layout { grid-template-columns: minmax(110px, .85fr) minmax(0, 1fr); gap: 18px; margin-top: 28px; }
+  .decode-timeline { --timeline-row-height: 52px; padding-right: 22px; gap: 14px; }
+  .decode-timeline-marker { right: -22px; }
+  .decode-timeline-label { font-size: 9px; letter-spacing: .08em; }
+  .decode-timeline-item h3 { font-size: 18px; }
+  .decode-event-media { margin-bottom: 18px; border-radius: 10px; }
+  .decode-event-media figcaption { font-size: 10px; }
+  .decode-event-panel h3 { font-size: 24px; }
+  .decode-event-panel p { margin-top: 12px; font-size: 14px; }
+  .decode-event-placeholder { padding: 12px; text-align: center; font-size: 11px; }
+}
+
+.decode-performance { padding-block: clamp(80px, 10vw, 140px); border-top: 1px solid var(--line); }
+.decode-performance-heading { text-align: center; }
+.decode-performance-heading .eyebrow { margin-bottom: 20px; color: var(--muted); }
+.decode-performance-heading h2 { font-size: clamp(44px, 6vw, 80px); }
+.decode-performance-heading > p:last-child { margin-top: 20px; color: var(--muted); font-size: 18px; }
+.decode-season-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 52px 0 40px; }
+.decode-season-stats > div { display: flex; flex-direction: column-reverse; text-align: center; }
+.decode-season-stats > div + div { border-left: 1px solid var(--line); }
+.decode-season-stats dt { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.decode-season-stats dd { margin: 0; font-size: clamp(48px, 6vw, 76px); font-weight: 550; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.decode-result { margin-top: 20px; padding: clamp(24px, 4vw, 40px); border: 1px solid #ffffff1c; border-radius: 20px; background: #0c0c0e; }
+.decode-result[hidden] { display: none; }
+.decode-result-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.decode-result-heading h3 { font-size: clamp(22px, 3vw, 30px); font-weight: 550; letter-spacing: -.035em; }
+.decode-result-honor { color: #ffa0a7; font-size: 12px; line-height: 1.5; text-align: right; }
+.decode-result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 36px 0; }
+.decode-result-stats dt { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.decode-result-stats dd { margin: 12px 0 0; font-size: clamp(30px, 4vw, 46px); font-weight: 550; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.decode-result-stats dd span { color: var(--muted); font-size: 18px; font-weight: 450; letter-spacing: -.02em; }
+.decode-match-row { display: flex; align-items: center; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.decode-match-row > span { color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+.decode-matches { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.decode-match { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #4a4a50; border-radius: 50%; background: #202024; color: #b7b7bf; font-size: 10px; }
+.decode-match--w { border-color: #ff3b48; background: #ff3b4820; color: #ff8a94; }
+.decode-result-footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 24px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.decode-result-footer a:hover, .decode-performance-source a:hover { color: var(--ink); }
+.decode-performance-source { margin-top: 24px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.decode-performance-source a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .decode-season-stats { margin-top: 40px; }
+  .decode-season-stats dt { font-size: 11px; }
+  .decode-result-heading, .decode-result-footer { display: block; }
+  .decode-result-honor { display: block; margin-top: 12px; text-align: left; }
+  .decode-result-stats { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+  .decode-result-stats > div:last-child { grid-column: 1 / -1; }
+  .decode-match-row { display: block; }
+  .decode-matches { margin-top: 16px; }
+  .decode-result-footer a { display: inline-block; margin-top: 12px; }
+}

@@ -85,6 +85,7 @@ if (title && !openingFinished) {
   const start = performance.now();
   let frame;
   let lastTick = -1;
+  let lastSpawned = -1;
 
   function finish() {
     cancelAnimationFrame(frame);
@@ -113,13 +114,17 @@ if (title && !openingFinished) {
       finish();
       return;
     }
-    letters.forEach((letter, index) => { letter.hidden = index >= spawned; });
+    if (spawned !== lastSpawned) {
+      letters.forEach((letter, index) => { letter.hidden = index >= spawned; });
+      lastSpawned = spawned;
+    }
     const tick = Math.floor(elapsed / 65);
     if (tick !== lastTick) {
       letters.forEach((letter, index) => {
         let glyphIndex = Math.floor(Math.random() * glyphs.length);
         if (glyphs[glyphIndex] === word[index]) glyphIndex = (glyphIndex + 1) % glyphs.length;
-        letter.textContent = index < resolved ? word[index] : glyphs[glyphIndex];
+        const next = index < resolved ? word[index] : glyphs[glyphIndex];
+        if (letter.textContent !== next) letter.textContent = next;
       });
       lastTick = tick;
     }
@@ -141,17 +146,21 @@ if (hero && intro && story && cad && timeline && indicator) {
   let timelineVisible = false;
   let markerPositions = [];
   let timelineLength = 1;
-  let metricsDirty = true;
-  let currentPanel = -1;
+  let start = 0;
+  let distance = 1;
+  let currentPanel = null;
   let scrollEnabled = false;
   let timelinePinned = false;
 
-  function geometry() {
+  function measureScroll() {
     const header = document.querySelector('.site-header').getBoundingClientRect().height;
-    return {
-      start: content.getBoundingClientRect().top + window.scrollY - header,
-      distance: Math.max(1, hero.offsetHeight),
-    };
+    start = content.getBoundingClientRect().top + window.scrollY - header;
+    distance = Math.max(1, hero.offsetHeight);
+    if (timelinePinned) {
+      markerPositions = timelineItems.map(item => item.offsetTop);
+      timelineLength = Math.max(1, markerPositions.at(-1) - markerPositions[0]);
+      timelineList.style.setProperty('--timeline-length', `${timelineLength}px`);
+    }
   }
 
   function updateFade() {
@@ -161,16 +170,10 @@ if (hero && intro && story && cad && timeline && indicator) {
       return;
     }
     if (!scrollEnabled) return;
-    const { start, distance } = geometry();
-    // Read marker layout before changing chapter styles, and only when the
-    // viewport changes. Timeline rows do not move during the scroll animation.
-    if (metricsDirty) {
-      markerPositions = timelineItems.map(item => item.offsetTop);
-      timelineLength = Math.max(1, markerPositions.at(-1) - markerPositions[0]);
-      metricsDirty = false;
-    }
     const progress = (window.scrollY - start) / distance;
     const wasStoryVisible = storyVisible;
+    const wasCadVisible = cadVisible;
+    const wasTimelineVisible = timelineVisible;
     // Crossing a threshold starts a complete timed transition. A separate
     // return threshold avoids flickering when scrolling near the trigger.
     if (progress >= .18) storyVisible = true;
@@ -180,35 +183,37 @@ if (hero && intro && story && cad && timeline && indicator) {
     if (!timelinePinned) timelineVisible = false;
     else if (progress >= 2.18) timelineVisible = true;
     else if (progress <= 2.08) timelineVisible = false;
-    content.classList.toggle('is-story-visible', storyVisible);
-    content.classList.toggle('is-cad-visible', cadVisible);
-    content.classList.toggle('is-timeline-visible', timelineVisible);
+    const chapterChanged = currentPanel === null || storyVisible !== wasStoryVisible
+      || cadVisible !== wasCadVisible || timelineVisible !== wasTimelineVisible;
+    if (!chapterChanged && !timelineVisible) return;
+
     // Hold on Kickoff for another .35 viewport of scrolling after the reveal.
     const timelineProgress = Math.min(1, Math.max(0, (progress - 2.53) / 2.2));
-    const reached = markerPositions.map(position => timelineProgress + .0001 >= (position - markerPositions[0]) / timelineLength);
-    let currentEvent = 0;
-    reached.forEach((isReached, index) => { if (isReached) currentEvent = index; });
-    if (timelinePinned) {
-      timelineList.style.setProperty('--timeline-progress', timelineProgress);
-      timelineList.style.setProperty('--timeline-length', `${timelineLength}px`);
-    }
-    timelineItems.forEach((item, index) => {
-      item.classList.toggle('is-reached', timelineVisible && reached[index]);
-      item.classList.toggle('is-current', timelineVisible && index === currentEvent);
-      if (timelineVisible && index === currentEvent) item.setAttribute('aria-current', 'step');
-      else item.removeAttribute('aria-current');
+    if (timelinePinned) timelineList.style.setProperty('--timeline-progress', timelineProgress);
+    let visiblePanel = -1;
+    if (timelineVisible) markerPositions.forEach((position, index) => {
+      if (timelineProgress + .0001 >= (position - markerPositions[0]) / timelineLength) visiblePanel = index;
     });
-    const visiblePanel = timelineVisible ? currentEvent : -1;
-    if (timelinePinned && currentPanel !== visiblePanel) {
-      eventPanels.forEach((panel, index) => {
+    if (currentPanel !== visiblePanel) {
+      timelineItems.forEach((item, index) => {
+        item.classList.toggle('is-reached', index <= visiblePanel);
+        item.classList.toggle('is-current', index === visiblePanel);
+        if (index === visiblePanel) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+      });
+      if (timelinePinned) eventPanels.forEach((panel, index) => {
         const hidden = index !== visiblePanel;
         if (hidden && panel.contains(document.activeElement)) content.focus({ preventScroll: true });
-        panel.classList.toggle('is-current', index === currentEvent);
-        panel.setAttribute('aria-hidden', String(hidden));
-        panel.inert = hidden;
+        panel.classList.toggle('is-current', index === Math.max(0, visiblePanel));
+        if (panel.getAttribute('aria-hidden') !== String(hidden)) panel.setAttribute('aria-hidden', String(hidden));
+        if (panel.inert !== hidden) panel.inert = hidden;
       });
       currentPanel = visiblePanel;
     }
+    if (!chapterChanged) return;
+    content.classList.toggle('is-story-visible', storyVisible);
+    content.classList.toggle('is-cad-visible', cadVisible);
+    content.classList.toggle('is-timeline-visible', timelineVisible);
     intro.setAttribute('aria-hidden', String(storyVisible));
     intro.inert = storyVisible;
     if (((!storyVisible || cadVisible) && story.contains(document.activeElement)) || ((!cadVisible || timelineVisible) && cad.contains(document.activeElement)) || (timelinePinned && !timelineVisible && timeline.contains(document.activeElement))) content.focus({ preventScroll: true });
@@ -225,7 +230,7 @@ if (hero && intro && story && cad && timeline && indicator) {
   }
 
   function queueFade() {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateFade);
+    if (scrollEnabled && !scrollFrame) scrollFrame = requestAnimationFrame(updateFade);
   }
 
   function configureScroll() {
@@ -250,8 +255,8 @@ if (hero && intro && story && cad && timeline && indicator) {
     }
     scrollEnabled = canAnimate && contentFits;
     content.classList.toggle('has-decode-scroll', scrollEnabled);
-    metricsDirty = true;
-    currentPanel = -2;
+    if (scrollEnabled) measureScroll();
+    currentPanel = null;
     if (!timelinePinned) {
       timeline.removeAttribute('aria-hidden');
       timeline.inert = false;
@@ -301,7 +306,6 @@ if (hero && intro && story && cad && timeline && indicator) {
   }
 
   function revealStory(behavior) {
-    const { start, distance } = geometry();
     window.scrollTo({ top: start + distance * .24, behavior });
   }
 
@@ -323,10 +327,7 @@ if (hero && intro && story && cad && timeline && indicator) {
     }
   });
   window.addEventListener('scroll', queueFade, { passive: true });
-  window.addEventListener('resize', () => {
-    metricsDirty = true;
-    configureScroll();
-  });
+  window.addEventListener('resize', configureScroll);
   window.addEventListener('pageshow', event => {
     const position = event.persisted || Number.isFinite(restorePosition) ? restorePosition : undefined;
     const restoreView = () => {
@@ -334,7 +335,6 @@ if (hero && intro && story && cad && timeline && indicator) {
       else if (initialTarget) {
         const chapterProgress = new Map([[story, .24], [cad, 1.24], [timeline, 2.24]]).get(initialTarget.closest('.decode-story'));
         if (scrollEnabled && chapterProgress !== undefined && (timelinePinned || !timeline.contains(initialTarget))) {
-          const { start, distance } = geometry();
           window.scrollTo({ top: start + distance * chapterProgress, behavior: 'instant' });
         } else initialTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
       } else resetToTop();

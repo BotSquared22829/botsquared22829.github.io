@@ -84,6 +84,7 @@ let trophyProgress;
 
 function updateOutreachMotion() {
   motionFrame = 0;
+  prepareJourney();
   const viewHeight = window.innerHeight;
   const stage = trophyStage.getBoundingClientRect();
   const trophyTravel = Math.min(viewHeight * .54, stage.height);
@@ -140,6 +141,12 @@ const media = {
   portrait: { video: 'assets/outreach-map/portrait.mp4?v=3', poster: 'assets/outreach-map/school-portrait.webp' }
 };
 
+// The browser may scroll smoothly past the map on its way to a linked section.
+// Keep its poster in place and start buffering on the first return towards it.
+const initialTarget = document.getElementById(location.hash.slice(1));
+let skippingJourney = initialTarget && !journey.contains(initialTarget)
+  && Boolean(journey.compareDocumentPosition(initialTarget) & Node.DOCUMENT_POSITION_FOLLOWING);
+let previousY = window.scrollY;
 let framing;
 let unavailable = false;
 let pendingLoad = 0;
@@ -172,8 +179,10 @@ function atJourney() {
 
 function goToChapter(index) {
   const stop = stops.findIndex(item => item.chapter === chapters[index]);
-  showStop(stop, false);
   window.scrollTo({ top: window.scrollY + journey.getBoundingClientRect().top - header.offsetHeight, behavior: 'instant' });
+  skippingJourney = false;
+  prepareJourney();
+  showStop(stop, false);
 }
 
 function followChapterHash() {
@@ -251,11 +260,16 @@ function updateRoutes() {
   const { overhead, metro } = currentCamera.stops;
   const atVenues = stops[stopIndex].camera === 'metro' && decodedFrame === metro;
   const opacity = clamp((decodedFrame / overhead - .67) / .18);
-  routes.hidden = video.readyState < 2 || opacity === 0 || decodedFrame > metro;
-  homePin.style.opacity = opacity;
-  if (!routes.hidden) placePin(homePin, currentCamera.origin[decodedFrame]);
+  const hidden = video.readyState < 2 || opacity === 0 || decodedFrame > metro;
+  if (hidden !== routes.hidden) routes.hidden = hidden;
+  if (!hidden) {
+    homePin.style.opacity = opacity;
+    placePin(homePin, currentCamera.origin[decodedFrame]);
+  }
   routes.classList.toggle('at-venues', atVenues);
-  venueRoutes.forEach(({ pin }) => { pin.hidden = !atVenues; });
+  venueRoutes.forEach(({ pin }) => {
+    if (pin.hidden === atVenues) pin.hidden = !atVenues;
+  });
 }
 
 // The second half of the MP4 plays the same camera path backwards. Switching
@@ -324,6 +338,10 @@ function updatePlayback() {
 }
 
 function showStop(index, animate) {
+  if (animate && !video.hasAttribute('src')) {
+    skippingJourney = false;
+    prepareJourney();
+  }
   stopIndex = index;
   const { camera, chapter } = stops[index];
   const destination = currentCamera.stops[camera];
@@ -433,6 +451,19 @@ window.addEventListener('keydown', event => {
   if (!moving && !event.repeat) showStop(stopIndex + direction, true);
 });
 
+function prepareJourney() {
+  if (!framing || video.hasAttribute('src') || document.hidden) return;
+  if (window.scrollY < previousY) skippingJourney = false;
+  previousY = window.scrollY;
+  if (skippingJourney || stage.getBoundingClientRect().bottom <= header.offsetHeight) return;
+
+  video.preload = 'auto';
+  video.src = media[framing].video;
+  if (video.requestVideoFrameCallback) presentationCallback = video.requestVideoFrameCallback(onVideoFrame);
+  video.playbackRate = 1.5;
+  watchForStall();
+}
+
 function setMode() {
   const supported = !unavailable && typeof outreachMapCameras !== 'undefined' && video.canPlayType('video/mp4');
   chapterNav.hidden = !supported;
@@ -457,9 +488,11 @@ function setMode() {
     previous.removeAttribute('id');
     target.id = chapterIds[i];
   });
-  if (!framing) {
+  if (video.hasAttribute('src')) {
     video.removeAttribute('src');
     video.load();
+  }
+  if (!framing) {
     chapters.forEach(chapter => { chapter.inert = false; });
     venues.forEach(venue => { venue.hidden = false; });
     if (onStage && oldChapter) oldChapter.scrollIntoView({ behavior: 'instant' });
@@ -469,13 +502,9 @@ function setMode() {
   decodedFrame = 0;
   selectVenue(0);
   video.poster = media[framing].poster;
-  video.preload = 'auto';
-  video.src = media[framing].video;
-  if (video.requestVideoFrameCallback) presentationCallback = video.requestVideoFrameCallback(onVideoFrame);
-  video.playbackRate = 1.5;
+  prepareJourney();
   positionRoutes();
   showStop(stopIndex, false);
-  watchForStall();
 }
 
 function useStaticJourney() {
@@ -506,7 +535,10 @@ video.addEventListener('canplay', requestPlayback);
 video.addEventListener('error', useStaticJourney);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) video.pause();
-  else if (framing) showStop(stopIndex, false);
+  else if (framing) {
+    prepareJourney();
+    showStop(stopIndex, false);
+  }
 });
 [motionPreference, narrowView, shortView].forEach(query => query.addEventListener('change', setMode));
 window.addEventListener('resize', setMode);

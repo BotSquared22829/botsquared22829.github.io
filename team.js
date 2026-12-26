@@ -230,13 +230,16 @@ const unity = document.querySelector('.team-unity');
 const unityStage = unity.querySelector('.team-unity-stage');
 let unityFramePending = false;
 let unityConnectionProgress = 0;
+let unityProgress = -1;
+let unityStart = 0;
+let unityTravel = 1;
 
 function updateUnity() {
   unityFramePending = false;
   if (motionReduced) return;
-  const headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
-  const travel = Math.max(1, unity.offsetHeight - unityStage.offsetHeight);
-  const progress = Math.max(0, Math.min(1, (headerHeight - unity.getBoundingClientRect().top) / travel));
+  const progress = Math.max(0, Math.min(1, (window.scrollY - unityStart) / unityTravel));
+  if (progress === unityProgress) return;
+  unityProgress = progress;
   const turn = Math.max(0, Math.min(1, (progress - 0.15) / 0.6));
   const eased = turn * turn * (3 - 2 * turn);
   unityConnectionProgress = Math.max(0, Math.min(1, (eased - 0.55) / 0.45));
@@ -248,6 +251,9 @@ function updateUnity() {
 
 function layoutUnity() {
   unity.classList.toggle('unity-scroll-ready', !motionReduced);
+  const headerHeight = document.querySelector('.site-header').getBoundingClientRect().height;
+  unityStart = window.scrollY + unity.getBoundingClientRect().top - headerHeight;
+  unityTravel = Math.max(1, unity.offsetHeight - unityStage.offsetHeight);
   updateUnity();
 }
 
@@ -287,10 +293,11 @@ unityStage.addEventListener('pointerleave', () => { networkPointer.active = fals
 unityStage.addEventListener('pointercancel', () => { networkPointer.active = false; });
 
 function layoutNetwork() {
+  const bounds = unityStage.getBoundingClientRect();
+  if (networkWidth === bounds.width && networkHeight === bounds.height) return;
   networkPointer.active = false;
   networkPointer.strength = 0;
   networkConnection = null;
-  const bounds = unityStage.getBoundingClientRect();
   networkWidth = bounds.width;
   networkHeight = bounds.height;
   unityNetwork.setAttribute('viewBox', `0 0 ${networkWidth} ${networkHeight}`);
@@ -324,7 +331,7 @@ function layoutNetwork() {
         line.setAttribute('stroke-width', '.8');
         line.setAttribute('pathLength', '1');
         line.setAttribute('stroke-dasharray', '1');
-        networkLinks.push({ element: line, from: index, to: target, visible: false });
+        networkLinks.push({ element: line, from: dot, to: networkDots[target], reveal: -1 });
       });
   });
   unityNetwork.replaceChildren(...networkLinks.map(link => link.element), ...networkDots.map(dot => dot.element));
@@ -343,38 +350,46 @@ function drawNetwork() {
   const amplitude = Math.min(85, networkWidth * 0.16);
   const cursorStrength = motionReduced ? 0 : networkPointer.strength;
   const cursorRadius = Math.min(300, networkWidth * 0.7);
-  const positions = networkDots.map(dot => {
+  // Reuse each dot's coordinates for all of its lines, including at the bounds.
+  for (const dot of networkDots) {
     // Blend separate paths so scrolling changes energy without jumping phase.
     const wildX = (Math.sin(drift * 0.7 + dot.phase) + Math.sin(drift * 0.31 + dot.phase * 2) * 0.35) * amplitude;
     const wildY = (Math.cos(drift * 0.58 + dot.phase) + Math.sin(drift * 0.43 + dot.phase * 1.7) * 0.35) * amplitude;
     let x = dot.x + wildX * restless + Math.sin(drift * 0.24 + dot.phase) * 14 * connected;
     let y = dot.y + wildY * restless + Math.cos(drift * 0.18 + dot.phase) * 17 * connected;
-    const dx = networkPointer.x - x;
-    const dy = networkPointer.y - y;
-    const influence = Math.max(0, 1 - Math.hypot(dx, dy) / cursorRadius);
-    const pull = influence * influence * cursorStrength * (0.55 - connected * 0.3);
-    x += dx * pull + (networkPointer.x / networkWidth - 0.5) * 22 * cursorStrength;
-    y += dy * pull + (networkPointer.y / networkHeight - 0.5) * 22 * cursorStrength;
+    if (cursorStrength) {
+      const dx = networkPointer.x - x;
+      const dy = networkPointer.y - y;
+      const influence = Math.max(0, 1 - Math.hypot(dx, dy) / cursorRadius);
+      const pull = influence * influence * cursorStrength * (0.55 - connected * 0.3);
+      x += dx * pull + (networkPointer.x / networkWidth - 0.5) * 22 * cursorStrength;
+      y += dy * pull + (networkPointer.y / networkHeight - 0.5) * 22 * cursorStrength;
+    }
     x = Math.max(5, Math.min(networkWidth - 5, x));
     y = Math.max(5, Math.min(networkHeight - 5, y));
-    dot.element.setAttribute('cx', x);
-    dot.element.setAttribute('cy', y);
-    return { x, y };
-  });
+    dot.changedX = dot.cx !== x;
+    dot.changedY = dot.cy !== y;
+    dot.cx = x;
+    dot.cy = y;
+    if (dot.changedX) dot.element.setAttribute('cx', x);
+    if (dot.changedY) dot.element.setAttribute('cy', y);
+  }
   networkLinks.forEach((link, index) => {
+    const wasHidden = link.reveal <= 0;
     if (connectionChanged) {
       const reveal = Math.max(0, Math.min(1, (connected - (index % 7) * 0.025) / 0.85));
-      link.visible = reveal > 0;
-      link.element.setAttribute('opacity', reveal * 0.32);
-      link.element.setAttribute('stroke-dashoffset', 1 - reveal);
+      if (link.reveal !== reveal) {
+        link.reveal = reveal;
+        link.element.setAttribute('opacity', reveal * 0.32);
+        link.element.setAttribute('stroke-dashoffset', 1 - reveal);
+      }
     }
-    if (!link.visible) return;
-    const from = positions[link.from];
-    const to = positions[link.to];
-    link.element.setAttribute('x1', from.x);
-    link.element.setAttribute('y1', from.y);
-    link.element.setAttribute('x2', to.x);
-    link.element.setAttribute('y2', to.y);
+    if (!link.reveal) return;
+    const { element, from, to } = link;
+    if (wasHidden || from.changedX) element.setAttribute('x1', from.cx);
+    if (wasHidden || from.changedY) element.setAttribute('y1', from.cy);
+    if (wasHidden || to.changedX) element.setAttribute('x2', to.cx);
+    if (wasHidden || to.changedY) element.setAttribute('y2', to.cy);
   });
   networkConnection = connected;
 }

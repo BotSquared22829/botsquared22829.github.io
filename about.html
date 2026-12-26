@@ -8,7 +8,7 @@
   <title>About — BotSquared</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <script src="about.js" defer></script>
+  <link rel="stylesheet" href="about.css">
 </head>
 <body class="about-thinking">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,8 +40,14 @@
       <div class="robot-story-media" aria-hidden="true">
         <img class="robot-story-poster" src="assets/about-robot-poster.webp" width="960" height="600" alt="">
         <video class="robot-story-video" width="960" height="600" preload="none" muted playsinline disablepictureinpicture tabindex="-1"></video>
-        <img class="robot-story-build-start" src="assets/about-robot-build-start.webp" width="960" height="600" alt="">
-        <img class="robot-story-sketch" src="assets/about-robot-sketch.webp" width="960" height="600" alt="">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce), (max-height: 500px), (scripting: none)" srcset="assets/about-robot-poster.webp">
+          <img class="robot-story-build-start" src="assets/about-robot-build-start.webp" width="960" height="600" alt="">
+        </picture>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce), (max-height: 500px), (scripting: none)" srcset="assets/about-robot-poster.webp">
+          <img class="robot-story-sketch" src="assets/about-robot-sketch.webp" width="960" height="600" alt="" fetchpriority="high">
+        </picture>
       </div>
       <figcaption>
         <ol class="robot-story-steps" aria-label="Our process">
@@ -143,5 +149,6 @@
     </section>
   </main>
   <footer class="site-footer wrap"><a class="footer-brand" href="index.html">BotSquared <span>FTC 22829</span></a><a href="index.html">Back to home <span aria-hidden="true">→</span></a></footer>
+  <script data-inline src="about.js" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ Robot-rendering helper checks run with `python3 -m unittest discover -s scripts/
 
 The page also works by opening `index.html` directly. It features a pinned robot-video scene, competition-day photos, a pinned lineup of all four robots, outreach stories, and a sticky navigation bar with reading progress. Scrolling remains native. Animation frames run only while scrolling or settling.
 
-`style.css` contains the shared page layout, typography, navigation, controls, and reduced-motion defaults. Each page links its own styles alongside it. The homepage uses `home.css`, DeCode and BioBuzz share `season.css`, and the two CDC pages share `cdc.css`.
+`style.css` contains the shared page layout, typography, navigation, controls, and reduced-motion defaults. Each page links its own styles alongside it. The homepage uses `home.css`, DeCode uses `decode.css`, BioBuzz uses `season.css`, and the two CDC pages share `cdc.css`.
 
 The navigation and robot lineup support keyboards. Reduced motion and no JavaScript present the full story in a linear layout. Short screens keep the opening video pinned and show the robots in a plain grid. Reduced-motion preferences can be changed while the page is open. The About navigation link and the delayed “Learn More →” video button open `about.html`, a team introduction with a robot outline that progresses from sketch to build to competition.
 
@@ -40,7 +40,7 @@ The About animation uses Blender renders of the colored 2026 Master Assembly. A 
 
 Team, outreach, sponsor, and contact details are based on the supplied website source. Review these before publishing.
 
-The Robots collection links to BioBuzz, DeCode, CDC 2025, and CDC 2026 detail pages. DeCode includes a scroll-driven timeline and competition results; without JavaScript, all results remain readable. Detail pages recover to readable content if their scripts fail to load. Reduced motion and viewports too short for pinned content use a linear layout.
+The Robots collection links to BioBuzz, DeCode, CDC 2025, and CDC 2026 detail pages. On DeCode, `decode-intro.js` turns #22829 into the title, then `decode.js` animates the green ball from the title into the team photo and runs the classroom and tournament galleries. The story and all 25 match results remain readable without JavaScript. Detail pages recover to readable content if their scripts fail to load. Reduced motion and viewports too short for pinned content use a linear layout.
 
 ### BioBuzz and Atmospheric Entry
 

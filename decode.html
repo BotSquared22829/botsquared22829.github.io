@@ -3,20 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow BotSquared FTC Team 22829 through our first season, from the first CAD sketches of DeCode to all 25 matches and the BC Championship.">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="BotSquared's DeCode robot. FTC Team 22829 at Killarney Secondary.">
-  <title>DeCode — BotSquared</title>
-  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <title>DeCode · Our first FTC season — BotSquared</title>
+  <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="season.css">
   <link rel="stylesheet" href="decode.css">
-  <script>
-    // Prevent an intro flash while allowing the page to recover if its script fails to load.
-    document.documentElement.classList.add('detail-pending');
-    window.setTimeout(() => document.documentElement.classList.remove('detail-pending'), 1500);
-  </script>
+  <script src="decode.js" defer></script>
+  <script src="decode-intro.js"></script>
 </head>
-<body class="robots-page">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner wrap">
@@ -24,162 +20,251 @@
       <nav class="simple-navigation" aria-label="Main navigation"><a href="about.html">About</a><a href="team.html">Team</a><a href="robots.html" aria-current="location">Robots</a><a href="outreach.html">Outreach</a></nav>
     </div>
   </header>
-  <main id="main" class="decode-content wrap is-initializing" aria-label="DeCode robot" tabindex="-1">
-    <div class="decode-scroll-scene">
-    <div class="decode-hero">
-      <div class="decode-intro">
-        <h1 class="decode-title" aria-label="DeCode"><span aria-hidden="true" data-decode-title><span class="decode-letter">D</span><span class="decode-letter">e</span><span class="decode-letter">C</span><span class="decode-letter">o</span><span class="decode-letter">d</span><span class="decode-letter">e</span></span></h1>
-        <p class="decode-subtitle">FTC 2025</p>
+  <main id="main" tabindex="-1">
+    <div class="sequence">
+      <span id="story" tabindex="-1"></span>
+      <div class="frame">
+        <section class="opening" aria-labelledby="title">
+          <div class="scatter" aria-hidden="true">
+            <img class="near" src="assets/decode/purple.webp" alt="">
+            <img class="high" src="assets/decode/purple.webp" alt="">
+            <img class="left" src="assets/decode/green.webp" alt="">
+            <img class="right" src="assets/decode/green.webp" alt="">
+            <img class="low" src="assets/decode/purple.webp" alt="">
+            <img class="far" src="assets/decode/purple.webp" alt="">
+          </div>
+          <div class="type">
+            <p>FIRST Tech Challenge <span>2025–26</span></p>
+            <h1 id="title" aria-label="DeCode"><span aria-hidden="true">DeC<span class="letter"><img src="assets/decode/green.webp" alt=""></span>de</span></h1>
+          </div>
+          <a class="follow" href="#story">Our first FTC season <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+        </section>
+        <section class="opening-match" aria-labelledby="first">
+          <div class="spread wrap">
+            <div class="copy">
+              <p class="dateline">Match 01 of 25 <time datetime="2025-12-06">Dec 6, 2025</time></p>
+              <h2 id="first">We knew the team across the <span class="ink">field.<svg aria-hidden="true" viewBox="0 0 150 15" preserveAspectRatio="none"><path d="M3 12Q57 -2 147 6M26 12Q79 4 122 10"/></svg></span></h2>
+              <p>We took DeCode from Vancouver to Surrey for our first FTC match. Of the 25 other teams at L.A. Matheson, we drew KNOTbot, the only other team from Killarney Secondary.</p>
+              <p>Their alliance beat ours <a class="result" href="https://ftc-events.firstinspires.org/2025/CABCSUQ/qualifications" aria-label="64 to 38, match results from FIRST">64–38</a>.</p>
+            </div>
+            <figure class="portrait print">
+              <div class="snapshot">
+                <img src="assets/award-team-robot.jpg" width="1024" height="682" alt="Five of us with DeCode, our portfolio, a display board and a ball of each colour.">
+                <i class="catch" aria-hidden="true"></i>
+                <svg class="scratch" viewBox="0 0 1024 682" aria-hidden="true"><path d="M440 507C387 502 358 553 388 589C422 631 527 590 514 534C506 501 465 490 428 500M541 691Q482 626 446 623M446 623l24-9m-24 9 12 22"/></svg>
+              </div>
+              <figcaption>A whole season chasing these two</figcaption>
+            </figure>
+          </div>
+        </section>
+        <div class="live" hidden><img src="assets/decode/green.webp" alt=""></div>
       </div>
-      <section id="decode-story" class="decode-story decode-story--first" aria-labelledby="decode-story-title" tabindex="-1">
-        <h2 id="decode-story-title">Our first <span class="gradient-text">FTC competition.</span></h2>
-        <p>DeCode marked our first time competing in FIRST Tech Challenge. It was our introduction to bringing robot design, building, and programming together for an FTC competition, and to taking on the challenge as a team. This was the beginning of our FTC journey.</p>
-      </section>
-      <section id="decode-cad" class="decode-story decode-story--cad" aria-labelledby="decode-cad-title" tabindex="-1">
-        <h2 id="decode-cad-title">Introduction to <span class="gradient-text">CAD.</span></h2>
-        <p>DeCode was the first time we used CAD to design our robot’s ramp and intake system. It introduced us to planning these mechanisms digitally, thinking about how their parts would fit together and how the ramp and intake would work as one system.</p>
-      </section>
-      <section id="decode-timeline" class="decode-story decode-story--timeline" aria-labelledby="decode-timeline-title" tabindex="-1">
-        <h2 id="decode-timeline-title">DeCode <span class="gradient-text">timeline.</span></h2>
-        <div class="decode-timeline-layout">
-        <ol class="decode-timeline">
-          <li class="decode-timeline-item">
-            <svg class="decode-timeline-marker" viewBox="0 0 12 12" aria-hidden="true"><circle class="decode-marker-track" cx="6" cy="6" r="5"></circle><circle class="decode-marker-progress" cx="6" cy="6" r="5" transform="rotate(-90 6 6)"></circle></svg>
-            <!-- Season kickoff: https://community.firstinspires.org/decode-season-dates -->
-            <time class="decode-timeline-label" datetime="2025-09-06">September 6, 2025</time>
-            <h3>Kickoff</h3>
-          </li>
-          <li class="decode-timeline-item">
-            <svg class="decode-timeline-marker" viewBox="0 0 12 12" aria-hidden="true"><circle class="decode-marker-track" cx="6" cy="6" r="5"></circle><circle class="decode-marker-progress" cx="6" cy="6" r="5" transform="rotate(-90 6 6)"></circle></svg>
-            <h3>V1</h3>
-          </li>
-          <li class="decode-timeline-item">
-            <svg class="decode-timeline-marker" viewBox="0 0 12 12" aria-hidden="true"><circle class="decode-marker-track" cx="6" cy="6" r="5"></circle><circle class="decode-marker-progress" cx="6" cy="6" r="5" transform="rotate(-90 6 6)"></circle></svg>
-            <!-- Team event dates: https://ftc-events.firstinspires.org/2025/team/22829 -->
-            <time class="decode-timeline-label" datetime="2025-12-06">December 6, 2025</time>
-            <h3>First quals</h3>
-          </li>
-          <li class="decode-timeline-item">
-            <svg class="decode-timeline-marker" viewBox="0 0 12 12" aria-hidden="true"><circle class="decode-marker-track" cx="6" cy="6" r="5"></circle><circle class="decode-marker-progress" cx="6" cy="6" r="5" transform="rotate(-90 6 6)"></circle></svg>
-            <h3>V2</h3>
-          </li>
-          <li class="decode-timeline-item">
-            <svg class="decode-timeline-marker" viewBox="0 0 12 12" aria-hidden="true"><circle class="decode-marker-track" cx="6" cy="6" r="5"></circle><circle class="decode-marker-progress" cx="6" cy="6" r="5" transform="rotate(-90 6 6)"></circle></svg>
-            <time class="decode-timeline-label" datetime="2026-01-31">January 31, 2026</time>
-            <h3>Second quals</h3>
-          </li>
-          <li class="decode-timeline-item">
-            <svg class="decode-timeline-marker" viewBox="0 0 12 12" aria-hidden="true"><circle class="decode-marker-track" cx="6" cy="6" r="5"></circle><circle class="decode-marker-progress" cx="6" cy="6" r="5" transform="rotate(-90 6 6)"></circle></svg>
-            <span class="decode-timeline-label"><time datetime="2026-02-21">February 21</time>–<time datetime="2026-02-22">22, 2026</time></span>
-            <h3>Provincials</h3>
-          </li>
-        </ol>
-        <div class="decode-event-panels">
-          <article class="decode-event-panel is-current" aria-labelledby="decode-kickoff-title">
-            <figure class="decode-event-media decode-event-placeholder"><span>Kickoff photo to come</span></figure>
-            <h3 id="decode-kickoff-title">The season begins.</h3>
-            <p>DECODE began with the game reveal on September 6, 2025, introducing the challenge for the season ahead.</p>
-          </article>
-          <article class="decode-event-panel" aria-labelledby="decode-v1-title">
-            <figure class="decode-event-media decode-event-placeholder"><span>V1 photo to come</span></figure>
-            <h3 id="decode-v1-title">Our first version.</h3>
-            <p>V1 was our first version of DeCode, ahead of the first qualifier. More build details to come.</p>
-          </article>
-          <article class="decode-event-panel" aria-labelledby="decode-first-quals-title">
-            <figure class="decode-event-media"><img src="assets/award-reach-1024.webp" srcset="assets/award-reach-640.webp 640w, assets/award-reach-1024.webp 1024w" sizes="min(88vw, 760px)" width="1024" height="682" alt="BotSquared team members holding a Reach Award trophy." loading="lazy"><figcaption>Our team with a Reach Award during the DECODE season.</figcaption></figure>
-            <h3 id="decode-first-quals-title">First quals.</h3>
-            <p>We competed at the L.A. Matheson Qualifier in Surrey on December 6, 2025, earning the Reach Award.</p>
-          </article>
-          <article class="decode-event-panel" aria-labelledby="decode-v2-title">
-            <figure class="decode-event-media decode-event-placeholder"><span>V2 photo to come</span></figure>
-            <h3 id="decode-v2-title">The next version.</h3>
-            <p>After our first qualifier came V2, the next version of DeCode. More build details to come.</p>
-          </article>
-          <article class="decode-event-panel" aria-labelledby="decode-second-quals-title">
-            <figure class="decode-event-media"><img src="assets/award-finalist-alliance-1024.webp" srcset="assets/award-finalist-alliance-640.webp 640w, assets/award-finalist-alliance-1024.webp 1024w" sizes="min(88vw, 760px)" width="1024" height="682" alt="BotSquared and alliance partners holding finalist trophies." loading="lazy"><figcaption>Our team and alliance partners with their finalist trophies.</figcaption></figure>
-            <h3 id="decode-second-quals-title">Second quals.</h3>
-            <p>At the Port Moody Qualifier on January 31, 2026, we earned another Reach Award and finished as part of the finalist alliance.</p>
-          </article>
-          <article class="decode-event-panel" aria-labelledby="decode-provincials-title">
-            <figure class="decode-event-media"><img src="assets/award-bc-championships-1024.webp" srcset="assets/award-bc-championships-640.webp 640w, assets/award-bc-championships-1024.webp 1024w" sizes="min(88vw, 760px)" width="1024" height="576" alt="BotSquared team members watching a match beside the competition field." loading="lazy"><figcaption>Our team beside the competition field.</figcaption></figure>
-            <h3 id="decode-provincials-title">On to provincials.</h3>
-            <p>We competed at the British Columbia Championship in Surrey on February 21–22, 2026, bringing DeCode to the provincial stage.</p>
-          </article>
-        </div>
-        </div>
-      </section>
-      <a class="decode-scroll-indicator" href="#decode-story" aria-label="Scroll to our first FTC competition"><span class="decode-scroll-arrow" aria-hidden="true"></span><span>SCROLL</span></a>
     </div>
-    </div>
-    <section id="decode-performance" class="decode-performance" aria-labelledby="decode-performance-title">
-      <div class="decode-performance-heading">
-        <p class="eyebrow">DECODE · 2025–26 RESULTS</p>
-        <h2 id="decode-performance-title">Built to <span class="gradient-text">improve.</span></h2>
-        <p>Three events. A season of progress.</p>
-      </div>
-      <dl class="decode-season-stats">
-        <div><dt>Matches played</dt><dd>25</dd></div>
-        <div><dt>Match wins</dt><dd>12</dd></div>
-        <div><dt>Awards earned</dt><dd>3</dd></div>
-      </dl>
-      <div class="decode-score-card">
-        <div class="decode-score-heading"><div><h3>Our scoring progression</h3><p>Average alliance match points · qualification matches</p></div><div class="decode-growth"><strong>2.7×</strong><span>first qualifier → provincials</span></div></div>
-        <svg class="decode-score-chart" viewBox="0 0 720 290" role="img" aria-labelledby="decode-chart-title decode-chart-desc">
-          <title id="decode-chart-title">Average alliance match points increased across the season</title>
-          <desc id="decode-chart-desc">L.A. Matheson: 55.8. Port Moody: 78.8. British Columbia Championship: 150.38. These are qualification alliance averages and include partner contributions.</desc>
-          <defs><linearGradient id="decode-score-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff3b48" stop-opacity=".23"/><stop offset="100%" stop-color="#ff3b48" stop-opacity="0"/></linearGradient></defs>
-          <g class="decode-chart-grid"><path d="M60 55H660 M60 118.33H660 M60 181.67H660 M60 245H660"/><text x="14" y="59">180</text><text x="14" y="122">120</text><text x="20" y="186">60</text><text x="28" y="249">0</text></g>
-          <path class="decode-chart-area" d="M60 186.1L360 161.82L660 86.27V245H60Z" fill="url(#decode-score-fill)"/>
-          <path class="decode-chart-line" d="M60 186.1L360 161.82L660 86.27"/>
-          <g class="decode-chart-values"><text x="60" y="163">55.8</text><text x="360" y="139">78.8</text><text x="660" y="63">150.4</text></g>
-          <g class="decode-chart-points"><circle cx="60" cy="186.1" r="5" data-score-point="matheson"/><circle cx="360" cy="161.82" r="5" data-score-point="portmoody"/><circle class="is-selected" cx="660" cy="86.27" r="5" data-score-point="province"/></g>
-          <g class="decode-chart-labels"><text x="60" y="274">FIRST QUALS</text><text x="360" y="274">SECOND QUALS</text><text x="660" y="274">PROVINCIALS</text></g>
-        </svg>
-        <p class="decode-score-note">Alliance points include our partner’s contributions.</p>
-      </div>
-      <div class="decode-results">
-        <div class="decode-event-picker" role="group" aria-label="Choose an event to view results" hidden>
-          <button type="button" data-result-event="matheson" aria-pressed="false" aria-controls="decode-result-matheson">First quals<span>DEC 6, 2025</span></button>
-          <button type="button" data-result-event="portmoody" aria-pressed="false" aria-controls="decode-result-portmoody">Second quals<span>JAN 31, 2026</span></button>
-          <button type="button" data-result-event="province" aria-pressed="true" aria-controls="decode-result-province">Provincials<span>FEB 21–22, 2026</span></button>
+
+    <section class="notebook" id="robot" aria-labelledby="question">
+      <div class="wrap spread">
+        <div class="copy">
+          <p class="dateline">The first build <span>Fall 2025</span></p>
+          <h2 id="question">How do we fit <span class="ink">three<svg aria-hidden="true" viewBox="0 0 150 15" preserveAspectRatio="none"><path d="M2 12Q45 1 147 5M12 12Q73 4 115 10"/></svg></span> of these?</h2>
+          <p>Each ball was five inches across. We needed to pick them up off the floor, move them up a ramp and launch them into a goal.</p>
+          <div class="explanation" aria-live="polite">
+            <p id="plan">For the first time, we designed our intake and ramp together in CAD. Drawing all three balls let us see how much room we had left for the rollers.</p>
+            <p id="build">The black flaps at the front swept each ball in. The yellow tubing behind them pushed it up the ramp to the three wheels under the red hood.</p>
+          </div>
+          <div class="switch" role="group" aria-label="View the design or the finished robot" hidden>
+            <button type="button" aria-pressed="true" aria-controls="drawing plan">CAD sketch</button>
+            <button type="button" aria-pressed="false" aria-controls="bench build">On the bench</button>
+          </div>
         </div>
-        <div class="decode-result-panels">
-          <article id="decode-result-matheson" class="decode-result" data-result="matheson" aria-labelledby="decode-result-matheson-title">
-            <div class="decode-result-heading"><h3 id="decode-result-matheson-title">L.A. Matheson Qualifier</h3><span class="decode-result-honor">Reach Award</span></div>
-            <dl class="decode-result-stats">
-              <div><dt>Qualification rank</dt><dd>17<span> / 26</span></dd></div>
-              <div><dt>Qualification record</dt><dd>2<span> W · </span>3<span> L</span></dd></div>
-              <div><dt>Avg. alliance match points</dt><dd>55.8</dd></div>
-            </dl>
-            <div class="decode-match-row"><span>QUALIFICATION MATCHES</span><ol class="decode-matches"><li class="decode-match decode-match--l" aria-label="Qualification 1: loss" title="Q1 · Loss">L</li><li class="decode-match decode-match--w" aria-label="Qualification 12: win" title="Q12 · Win">W</li><li class="decode-match decode-match--w" aria-label="Qualification 16: win" title="Q16 · Win">W</li><li class="decode-match decode-match--l" aria-label="Qualification 22: loss" title="Q22 · Loss">L</li><li class="decode-match decode-match--l" aria-label="Qualification 30: loss" title="Q30 · Loss">L</li></ol></div>
-            <div class="decode-result-footer"><p>No playoff matches</p><a href="https://ftc-events.firstinspires.org/2025/CABCSUQ/rankings" target="_blank" rel="noopener">Official rankings <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article id="decode-result-portmoody" class="decode-result" data-result="portmoody" aria-labelledby="decode-result-portmoody-title">
-            <div class="decode-result-heading"><h3 id="decode-result-portmoody-title">Port Moody Qualifier</h3><span class="decode-result-honor">Finalist alliance · Reach Award</span></div>
-            <dl class="decode-result-stats">
-              <div><dt>Qualification rank</dt><dd>17<span> / 25</span></dd></div>
-              <div><dt>Qualification record</dt><dd>2<span> W · </span>3<span> L</span></dd></div>
-              <div><dt>Avg. alliance match points</dt><dd>78.8</dd></div>
-            </dl>
-            <div class="decode-match-row"><span>QUALIFICATION MATCHES</span><ol class="decode-matches"><li class="decode-match decode-match--l" aria-label="Qualification 4: loss" title="Q4 · Loss">L</li><li class="decode-match decode-match--l" aria-label="Qualification 12: loss" title="Q12 · Loss">L</li><li class="decode-match decode-match--l" aria-label="Qualification 19: loss" title="Q19 · Loss">L</li><li class="decode-match decode-match--w" aria-label="Qualification 24: win" title="Q24 · Win">W</li><li class="decode-match decode-match--w" aria-label="Qualification 30: win" title="Q30 · Win">W</li></ol></div>
-            <div class="decode-result-footer"><p>Playoffs: 3 wins · 2 losses</p><a href="https://ftc-events.firstinspires.org/2025/CABCPMQ/rankings" target="_blank" rel="noopener">Official rankings <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article id="decode-result-province" class="decode-result is-current" data-result="province" aria-labelledby="decode-result-province-title">
-            <div class="decode-result-heading"><h3 id="decode-result-province-title">British Columbia Championship</h3><span class="decode-result-honor">6th alliance captain</span></div>
-            <dl class="decode-result-stats">
-              <div><dt>Qualification rank</dt><dd>8<span> / 24</span></dd></div>
-              <div><dt>Qualification record</dt><dd>5<span> W · </span>3<span> L</span></dd></div>
-              <div><dt>Avg. alliance match points</dt><dd>150.38</dd></div>
-            </dl>
-            <div class="decode-match-row"><span>QUALIFICATION MATCHES</span><ol class="decode-matches"><li class="decode-match decode-match--w" aria-label="Qualification 6: win" title="Q6 · Win">W</li><li class="decode-match decode-match--l" aria-label="Qualification 9: loss" title="Q9 · Loss">L</li><li class="decode-match decode-match--w" aria-label="Qualification 13: win" title="Q13 · Win">W</li><li class="decode-match decode-match--w" aria-label="Qualification 22: win" title="Q22 · Win">W</li><li class="decode-match decode-match--w" aria-label="Qualification 25: win" title="Q25 · Win">W</li><li class="decode-match decode-match--w" aria-label="Qualification 33: win" title="Q33 · Win">W</li><li class="decode-match decode-match--l" aria-label="Qualification 38: loss" title="Q38 · Loss">L</li><li class="decode-match decode-match--l" aria-label="Qualification 44: loss" title="Q44 · Loss">L</li></ol></div>
-            <div class="decode-result-footer"><p>Playoffs: 0 wins · 2 losses</p><a href="https://ftc-events.firstinspires.org/2025/CABCCMP/rankings" target="_blank" rel="noopener">Official rankings <span aria-hidden="true">↗</span></a></div>
-          </article>
+        <div class="desk">
+          <figure id="bench" class="print">
+            <img src="assets/robot-overview.png" alt="Our robot on a classroom workbench, showing black intake flaps, yellow tubing and the wheels under the red hood." width="486" height="648" loading="lazy">
+            <figcaption>DeCode in our classroom</figcaption>
+          </figure>
+          <figure id="drawing" class="print">
+            <div class="cad">
+              <img src="assets/robot-intake.webp" width="342" height="371" alt="Side view of our original CAD sketch. The three 127 mm circles follow the bend in the ramp." loading="lazy">
+              <img class="game-ball" src="assets/decode/green.webp" alt="">
+              <img class="game-ball" src="assets/decode/purple.webp" alt="">
+              <img class="game-ball" src="assets/decode/purple.webp" alt="">
+            </div>
+            <figcaption>5 inches each, or 127 mm</figcaption>
+          </figure>
         </div>
       </div>
-      <p class="decode-performance-source">Source: <a href="https://ftc-events.firstinspires.org/2025/team/22829" target="_blank" rel="noopener">FIRST’s official Team 22829 results ↗</a>. Season record: 12 wins · 13 losses, including qualification and playoff matches.</p>
+    </section>
+
+    <section class="practice wrap" id="between" aria-labelledby="second-version">
+      <div class="aside">
+        <p class="dateline">Between qualifiers</p>
+        <h2 id="second-version">Eight weeks to&nbsp;try again.</h2>
+        <p>After that first loss, we won two matches and lost two more. We finished 17th and missed the playoffs. Our work with other teams earned us our first <a href="about.html#award-reach-title">Reach Award</a>.</p>
+      </div>
+      <figure class="training">
+        <img src="assets/team-collaboration.webp" alt="Working on DeCode at the edge of our practice field in the classroom." width="960" height="540" loading="lazy">
+      </figure>
+      <div class="revision">
+        <div>
+          <h3>One less button to press.</h3>
+          <p>In December, our driver held the left bumper to pull a ball in and squeezed the left trigger to move it up the ramp.</p>
+          <p>On the second version of DeCode, we put both jobs on the trigger. That freed up the bumper to open the gate and let the ball through to the launcher.</p>
+        </div>
+        <figure class="print detail">
+          <img src="assets/robot-transfer.webp" width="608" height="810" alt="Front view of DeCode with yellow tubing above the intake and the launcher wheels at the top." loading="lazy">
+          <svg viewBox="0 0 608 810" aria-hidden="true"><path pathLength="1" d="M295 677Q269 636 294 588M295 588l-25 17m25-17 2 31M308 510Q356 468 320 385M320 385l-4 33m4-33 25 24M309 349Q277 303 289 252M289 252l-24 25m24-25 11 34"/></svg>
+          <figcaption>From the floor to the flywheel</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="qualifier" id="season" aria-labelledby="moody">
+      <div class="wrap spread">
+        <div class="copy">
+          <p class="dateline">Port Moody <time datetime="2026-01-31">Jan 31, 2026</time></p>
+          <h2 id="moody">17th. <span class="ink">Again.<svg aria-hidden="true" viewBox="0 0 150 15" preserveAspectRatio="none"><path d="M2 12Q66 1 147 5M12 12Q73 4 115 10"/></svg></span></h2>
+          <p>We lost our first three matches and won the last two. Same record, same rank as December.</p>
+          <p><strong>Then Lightning Bots picked us.</strong></p>
+          <p>We lost our first playoff match. One more loss and we’d be out. Together we won three in a row and made the final.</p>
+          <p>We fell <a class="result" href="https://ftc-events.firstinspires.org/2025/CABCPMQ/playoffs">seven points</a> short in the final. We still came home with a second Reach Award and a spot at provincials.</p>
+        </div>
+        <div class="album">
+          <div class="prints" aria-live="polite">
+            <figure class="print">
+              <img src="assets/award-finalist-alliance-1024.webp" alt="Both teams together with our finalist trophies in Port Moody." width="1024" height="682" loading="lazy">
+              <figcaption>BotSquared + Lightning Bots</figcaption>
+            </figure>
+            <figure class="print">
+              <img src="assets/award-reach-1024.webp" alt="BotSquared teammates holding one of our two Reach Awards." width="1024" height="682" loading="lazy">
+              <figcaption>Our team with a Reach Award</figcaption>
+            </figure>
+            <figure class="print trophies">
+              <img src="assets/award-trophies.jpg" alt="The two trophies from Port Moody, Finalist Alliance and Reach." width="877" height="1024" loading="lazy">
+              <figcaption>Our second Reach Award and first final</figcaption>
+            </figure>
+          </div>
+          <div class="browse" hidden>
+            <button type="button" aria-label="Previous photo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <span aria-live="polite" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Next photo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="return" id="provincials" aria-labelledby="captain">
+      <div class="wrap">
+        <div class="aside">
+          <p class="dateline">BC Championship <span>Feb 21–22, 2026</span></p>
+          <h2 id="captain">Back at L.A.&nbsp;Matheson.</h2>
+          <p>Eleven weeks after our first match, we were back in Surrey. This time we won five of eight qualification matches and finished eighth. As captains of Alliance 6, we got to pick a partner.</p>
+        </div>
+        <figure class="field">
+          <img src="assets/award-bc-championships-1024.webp" width="1024" height="576" alt="BotSquared and KNOTbot students together beside the field at the BC Championship." loading="lazy">
+          <svg class="board" viewBox="0 0 1024 576" fill="none" aria-hidden="true">
+            <path pathLength="1" d="M77 418C37 427 52 497 90 482C124 473 119 411 77 418L67 421M178 505Q124 511 106 485l5 19m-5-19 20 4"/>
+            <text x="188" y="508" transform="rotate(-4 188 508)">22829 + 22817</text>
+          </svg>
+        </figure>
+        <div class="ending" id="last-match">
+          <p class="dateline">Match 25 of 25</p>
+          <h2>We picked <span class="ink">KNOTbot.<svg aria-hidden="true" viewBox="0 0 150 15" preserveAspectRatio="none"><path d="M2 12Q66 1 147 5M12 12Q73 4 115 10"/></svg></span></h2>
+          <p>That’s 22829 and 22817 together on the scoreboard behind us. We lost both playoff matches, and our first FTC season came to an end.</p>
+        </div>
+      </div>
+      <div class="afterword">
+        <p>In our first match, we looked across the field at the other team from Killarney.</p>
+        <div class="pair" aria-hidden="true">
+          <span><img src="assets/decode/green.webp" alt=""></span>
+          <span><img src="assets/decode/purple.webp" alt=""></span>
+        </div>
+        <p class="signature">In our last, they were right beside us.</p>
+      </div>
+    </section>
+
+    <section id="stats" class="stats wrap" aria-labelledby="record">
+      <div class="record-heading">
+        <h2 id="record">All <span class="ink">25<svg aria-hidden="true" viewBox="0 0 150 15" preserveAspectRatio="none"><path d="M3 12Q53 1 147 6M20 12Q78 4 122 10"/></svg></span> matches.</h2>
+        <div class="tally"><span class="win">12 wins</span><span class="loss">13 losses</span></div>
+      </div>
+      <div class="columns" aria-hidden="true">
+        <span>Event</span><span>Rank</span><span>Qualifying</span><span>Playoffs</span><span>Avg. points</span>
+      </div>
+      <details class="meet">
+        <summary>
+          <span class="venue">L.A. Matheson<small>Dec 6, 2025</small></span>
+          <span class="place"><span class="stat-label">Rank </span>17 <span>of 26</span></span>
+          <span class="series"><span class="stat-label">Qualifying, 2 wins, 3 losses</span><span aria-hidden="true"><b class="loss">L</b><b class="win">W</b><b class="win">W</b><b class="loss">L</b><b class="loss">L</b></span></span>
+          <span class="series"><span class="stat-label">No playoff matches</span><span aria-hidden="true">—</span></span>
+          <span class="avg">55.80<span class="stat-label"> avg. points</span></span>
+        </summary>
+        <table>
+          <caption>L.A. Matheson match scores, our alliance first</caption>
+          <thead><tr><th scope="col">Match</th><th scope="col">Partner</th><th scope="col">Opponents</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q<span>ual. </span>1</th><td>3491</td><td>20174 <span>+</span> 22817</td><td>38–64</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>12</th><td>23430</td><td>15639 <span>+</span> 18191</td><td>69–56</td><td class="win">Win</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>16</th><td>14316</td><td>30843 <span>+</span> 18502</td><td>61–34</td><td class="win">Win</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>22</th><td>18799</td><td>16448 <span>+</span> 18589</td><td>70–139</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>30</th><td>30522</td><td>26908 <span>+</span> 19461</td><td>76–94</td><td class="loss">Loss</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details class="meet">
+        <summary>
+          <span class="venue">Port Moody<small>Jan 31, 2026</small></span>
+          <span class="place"><span class="stat-label">Rank </span>17 <span>of 25</span></span>
+          <span class="series"><span class="stat-label">Qualifying, 2 wins, 3 losses</span><span aria-hidden="true"><b class="loss">L</b><b class="loss">L</b><b class="loss">L</b><b class="win">W</b><b class="win">W</b></span></span>
+          <span class="series"><span class="stat-label">Playoffs, 3 wins, 2 losses</span><span aria-hidden="true"><b class="loss">L</b><b class="win">W</b><b class="win">W</b><b class="win">W</b><b class="loss">L</b></span></span>
+          <span class="avg">78.80<span class="stat-label"> avg. points</span></span>
+        </summary>
+        <table>
+          <caption>Port Moody match scores, our alliance first</caption>
+          <thead><tr><th scope="col">Match</th><th scope="col">Partner</th><th scope="col">Opponents</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q<span>ual. </span>4</th><td>27560</td><td>16448 <span>+</span> 24414</td><td>51–118</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>12</th><td>19461</td><td>20174 <span>+</span> 27330</td><td>90–112</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>19</th><td>24232</td><td>26025 <span>+</span> 16503</td><td>70–97</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>24</th><td>15639</td><td>32842 <span>+</span> 18799</td><td>121–28</td><td class="win">Win</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>30</th><td>18191</td><td>18841 <span>+</span> 30843</td><td>167–84</td><td class="win">Win</td></tr>
+            <tr class="knockout"><th scope="row">P<span>layoff </span>4</th><td>16205</td><td>22111 <span>+</span> 20266</td><td>121–146</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">P<span>layoff </span>6</th><td>16205</td><td>16503 <span>+</span> 15639</td><td>157–56</td><td class="win">Win</td></tr>
+            <tr><th scope="row">P<span>layoff </span>8</th><td>16205</td><td>22648 <span>+</span> 18841</td><td>157–103</td><td class="win">Win</td></tr>
+            <tr><th scope="row">P<span>layoff </span>9</th><td>16205</td><td>16448 <span>+</span> 30522</td><td>153–136</td><td class="win">Win</td></tr>
+            <tr><th scope="row">P<span>layoff </span>10</th><td>16205</td><td>22111 <span>+</span> 20266</td><td>125–132</td><td class="loss">Loss</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details class="meet">
+        <summary>
+          <span class="venue">BC Championship<small>Feb 21–22, 2026</small></span>
+          <span class="place"><span class="stat-label">Rank </span>8 <span>of 24</span></span>
+          <span class="series"><span class="stat-label">Qualifying, 5 wins, 3 losses</span><span aria-hidden="true"><b class="win">W</b><b class="loss">L</b><b class="win">W</b><b class="win">W</b><b class="win">W</b><b class="win">W</b><b class="loss">L</b><b class="loss">L</b></span></span>
+          <span class="series"><span class="stat-label">Playoffs, 0 wins, 2 losses</span><span aria-hidden="true"><b class="loss">L</b><b class="loss">L</b></span></span>
+          <span class="avg">150.38<span class="stat-label"> avg. points</span></span>
+        </summary>
+        <table>
+          <caption>BC Championship match scores, our alliance first</caption>
+          <thead><tr><th scope="col">Match</th><th scope="col">Partner</th><th scope="col">Opponents</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q<span>ual. </span>6</th><td>30522</td><td>18841 <span>+</span> 32757</td><td>185–44</td><td class="win">Win</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>9</th><td>18840</td><td>16205 <span>+</span> 30522</td><td>144–205</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>13</th><td>23430</td><td>28592 <span>+</span> 17453</td><td>209–129</td><td class="win">Win</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>22</th><td>23809</td><td>23430 <span>+</span> 30210</td><td>212–187</td><td class="win">Win</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>25</th><td>16353</td><td>23809 <span>+</span> 22648</td><td>96–65</td><td class="win">Win</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>33</th><td>26025</td><td>16503 <span>+</span> 15639</td><td>240–36</td><td class="win">Win</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>38</th><td>16448</td><td>3491 <span>+</span> 22111</td><td>155–188</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">Q<span>ual. </span>44</th><td>26908</td><td>26025 <span>+</span> 16353</td><td>147–167</td><td class="loss">Loss</td></tr>
+            <tr class="knockout"><th scope="row">P<span>layoff </span>2</th><td>22817</td><td>22111 <span>+</span> 26908</td><td>153–187</td><td class="loss">Loss</td></tr>
+            <tr><th scope="row">P<span>layoff </span>5</th><td>22817</td><td>33588 <span>+</span> 16448</td><td>177–263</td><td class="loss">Loss</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="score-note">
+        <p>Rank and average points are for qualifying matches. Alliance averages exclude foul points. Our alliance’s score is listed first.</p>
+        <a class="official" href="https://ftc-events.firstinspires.org/2025/team/22829">Full results on FIRST <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
   </main>
-  <footer class="site-footer wrap"><a class="footer-brand" href="index.html">BotSquared <span>FTC 22829</span></a><a href="index.html#robots">Back to home <span aria-hidden="true">→</span></a></footer>
-  <script data-inline src="decode.js" defer></script>
+  <footer class="site-footer wrap"><a class="footer-brand" href="index.html">BotSquared <span>FTC 22829</span></a><a href="robots.html">All robots <span aria-hidden="true">→</span></a></footer>
 </body>
 </html>
